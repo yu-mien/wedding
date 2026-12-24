@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>簡源昱 &amp; 楊喩棉 婚禮邀請</title>
+  <meta name="description" content="簡源昱 &amp; 楊喩棉 婚禮邀請 — 2027 年 1 月 31 日（星期日）於台中蘭克斯特 君品 Collection 誠摯邀請您見證我們的婚禮。" />
+  <meta property="og:title" content="簡源昱 &amp; 楊喩棉 婚禮邀請" />
+  <meta property="og:description" content="2027 年 1 月 31 日（星期日）12:00 入席 · 台中蘭克斯特 君品 Collection" />
+  <meta property="og:image" content="../assets/card/hero.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f5f1;
+      --paper-raise: #fdfcfa;
+      --ink: #22271f;
+      --ink-soft: #5c6156;
+      --accent: #7a4a00;
+      --accent-deep: #5f3a07;
+      --accent-ink: #feefe0;
+      --sand: #f7e9da;
+      --hairline: rgba(34, 39, 31, 0.14);
+      --hairline-strong: rgba(34, 39, 31, 0.24);
+      --f-heading: "Cactus Classical Serif", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --f-body: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --f-latin: "Bodoni Moda", Georgia, "Times New Roman", serif;
+      --f-masthead: "Cinzel", Georgia, "Palatino Linotype", serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-pill: 999px;
+      --page-pad: 20px;
+      --max-w: 680px;
+      --text-scale: 1;
+    }
+
+    html.large-text {
+      --text-scale: 1.16;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--f-body);
+      font-size: calc(15px * var(--text-scale));
+      line-height: 1.8;
+      color: var(--ink);
+      background-color: var(--paper);
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    body.cover-locked {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========================
+       Opening Cover Overlay
+       ======================== */
+    .cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 24px max(24px, env(safe-area-inset-bottom));
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .cover.is-open {
+      transform: translateY(-102%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--f-masthead);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+    }
+
+    .cover-center {
+      text-align: center;
+      padding: 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cover-kicker {
+      font-family: var(--f-masthead);
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      margin: 0;
+      font-family: var(--f-masthead);
+      font-size: clamp(54px, 16vw, 84px);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      line-height: 1.05;
+      color: var(--ink);
+      padding-left: 0.16em;
+    }
+
+    .cover-sub {
+      margin: 0;
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    .cover-couple {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--f-heading);
+      font-size: 17px;
+      letter-spacing: 0.22em;
+      color: var(--ink);
+    }
+
+    .cover-cue {
+      margin-top: 28px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      padding: 10px 18px;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    .cover-chevron {
+      width: 22px;
+      height: 22px;
+      animation: floatUp 1.8s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(2px); opacity: 0.55; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .cover-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+    }
+
+    .cover-skip {
+      background: none;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+    }
+
+    .cover-skip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cover-barcode {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .barcode-bars {
+      width: 78px;
+      height: 22px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--ink) 0 2px,
+        transparent 2px 4px,
+        var(--ink) 4px 5px,
+        transparent 5px 8px,
+        var(--ink) 8px 11px,
+        transparent 11px 13px,
+        var(--ink) 13px 14px,
+        transparent 14px 17px
+      );
+      opacity: 0.72;
+    }
+
+    .barcode-label {
+      font-family: var(--f-masthead);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: var(--ink-soft);
+    }
+
+    /* ========================
+       Main Container
+       ======================== */
+    .page-shell {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    section,
+    header.hero,
+    footer.colophon {
+      padding-left: var(--page-pad);
+      padding-right: var(--page-pad);
+    }
+
+    /* ========================
+       Hero (Uncropped 2:3 Editorial Cover)
+       ======================== */
+    .hero {
+      padding-top: 28px;
+      padding-bottom: 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-masthead {
+      padding-bottom: 18px;
+    }
+
+    .hero-issue-kicker {
+      font-family: var(--f-masthead);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    .hero-vows {
+      margin: 0;
+      font-family: var(--f-masthead);
+      font-size: clamp(38px, 11vw, 56px);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      padding-left: 0.2em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .hero-invite-line {
+      margin: 10px 0 0;
+      font-size: calc(13.5px * var(--text-scale));
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+    }
+
+    .hero-frame {
+      margin: 0 auto;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: var(--sand);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(34, 39, 31, 0.08);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+
+    .hero-meta {
+      margin-top: 24px;
+    }
+
+    .hero-names {
+      margin: 0;
+      font-family: var(--f-heading);
+      font-size: clamp(26px, 7.2vw, 34px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .hero-latin-names {
+      margin: 6px 0 0;
+      font-family: var(--f-masthead);
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--accent);
+    }
+
+    .hero-date {
+      margin: 14px 0 0;
+      font-family: var(--f-heading);
+      font-size: calc(14.5px * var(--text-scale));
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+    }
+
+    .countdown {
+      margin: 22px auto 0;
+      max-width: 340px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 0;
+    }
+
+    .countdown-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .countdown-item + .countdown-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--hairline);
+    }
+
+    .countdown-num {
+      font-family: var(--f-latin);
+      font-size: calc(24px * var(--text-scale));
+      line-height: 1.15;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-unit {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+    }
+
+    /* ========================
+       Chapter Header
+       ======================== */
+    .chapter {
+      padding-top: 56px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .chapter-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .chapter-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .chapter-num::before,
+    .chapter-num::after {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+
+    .chapter-en {
+      margin: 6px 0 0;
+      font-family: var(--f-latin);
+      font-size: clamp(28px, 8vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .chapter-zh {
+      margin: 6px 0 0;
+      font-family: var(--f-heading);
+      font-size: calc(14px * var(--text-scale));
+      letter-spacing: 0.2em;
+      color: var(--ink-soft);
+    }
+
+    .chapter-quote {
+      margin: 10px 0 0;
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* ========================
+       Section 1: Couple + Gallery (All 2:3 Uncropped)
+       ======================== */
+    .couple-label {
+      text-align: center;
+      font-family: var(--f-heading);
+      font-size: calc(13px * var(--text-scale));
+      letter-spacing: 0.26em;
+      color: var(--ink-soft);
+      margin: 0 0 16px;
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .portrait-card {
+      background: var(--paper-raise);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 8px 14px;
+      text-align: center;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      background: var(--sand);
+      border-radius: 2px;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+
+    .portrait-role {
+      margin: 12px 0 2px;
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .portrait-name {
+      margin: 0;
+      font-family: var(--f-heading);
+      font-size: calc(17px * var(--text-scale));
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+
+    .portrait-en {
+      margin: 2px 0 0;
+      font-family: var(--f-masthead);
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      color: var(--ink-soft);
+    }
+
+    /* Editorial 2:3 Gallery */
+    .gallery-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .gallery-diptych {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .photo-figure {
+      margin: 0;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: var(--sand);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-frame img:hover {
+      transform: scale(1.015);
+    }
+
+    .photo-caption {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    /* ========================
+       Section 2: Details & Calendar
+       ======================== */
+    .date-banner {
+      text-align: center;
+      font-family: var(--f-heading);
+      font-size: calc(18px * var(--text-scale));
+      letter-spacing: 0.12em;
+      margin: 0 0 22px;
+      color: var(--ink);
+    }
+
+    .calendar-card {
+      position: relative;
+      background: var(--paper-raise);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 18px 20px;
+      max-width: 360px;
+      margin: 0 auto 28px;
+      overflow: hidden;
+    }
+
+    .calendar-watermark {
+      position: absolute;
+      right: 12px;
+      top: 6px;
+      font-family: var(--f-latin);
+      font-size: 64px;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .calendar-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .calendar-mmdd {
+      font-family: var(--f-latin);
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .calendar-ym {
+      font-family: var(--f-masthead);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--ink-soft);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 2px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .cal-weekday {
+      font-size: 11px;
+      color: var(--ink-soft);
+      padding-bottom: 6px;
+    }
+
+    .cal-day {
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--f-latin);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .cal-day.is-target {
+      position: relative;
+      color: var(--accent-ink);
+      font-weight: 500;
+      z-index: 1;
+    }
+
+    .cal-day.is-target::before {
+      content: "";
+      position: absolute;
+      inset: 1px auto auto 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      background: var(--accent);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .schedule-list {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 0 auto 24px;
+      padding: 16px 0;
+      max-width: 360px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .schedule-item {
+      text-align: center;
+    }
+
+    .schedule-time {
+      display: block;
+      font-family: var(--f-latin);
+      font-size: calc(22px * var(--text-scale));
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .schedule-label {
+      display: block;
+      margin-top: 4px;
+      font-size: calc(13.5px * var(--text-scale));
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+
+    .cal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: calc(14px * var(--text-scale));
+      letter-spacing: 0.14em;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-ghost:hover {
+      background: var(--sand);
+    }
+
+    .hosts {
+      text-align: center;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      max-width: 360px;
+      margin: 0 auto;
+      font-family: var(--f-heading);
+      font-size: calc(14.5px * var(--text-scale));
+      line-height: 2;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+
+    /* ========================
+       Section 3: Dress Code
+       ======================== */
+    .dresscode-desc {
+      text-align: center;
+      margin: 0 auto 24px;
+      max-width: 340px;
+      color: var(--ink-soft);
+      font-size: calc(14px * var(--text-scale));
+    }
+
+    .swatch-band {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 18px 14px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      justify-items: center;
+    }
+
+    .swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(34, 39, 31, 0.12);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    /* ========================
+       Section 4: Venue
+       ======================== */
+    .venue-title {
+      text-align: center;
+      margin: 0;
+      font-family: var(--f-heading);
+      font-size: calc(24px * var(--text-scale));
+      letter-spacing: 0.18em;
+      color: var(--ink);
+    }
+
+    .venue-hall {
+      text-align: center;
+      margin: 4px 0 0;
+      font-family: var(--f-heading);
+      font-size: calc(15px * var(--text-scale));
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    .venue-address {
+      text-align: center;
+      margin: 10px 0 22px;
+      font-size: calc(14px * var(--text-scale));
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 240px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--sand);
+      margin-bottom: 24px;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .transit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .transit-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .transit-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .transit-tag {
+      display: inline-block;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      padding: 3px 0;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      margin-top: 3px;
+    }
+
+    .transit-text {
+      margin: 0;
+      font-size: calc(14px * var(--text-scale));
+      line-height: 1.75;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    .venue-nav-wrap {
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* ========================
+       Section 5: Notes
+       ======================== */
+    .notes-card {
+      background: var(--paper-raise);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 22px 20px;
+    }
+
+    .notes-kicker {
+      margin: 0;
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .notes-title {
+      margin: 4px 0 12px;
+      font-family: var(--f-heading);
+      font-size: calc(18px * var(--text-scale));
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .notes-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 34px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .notes-body {
+      margin: 0;
+      font-size: calc(14.5px * var(--text-scale));
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    /* ========================
+       Footer & Reader's Colophon
+       ======================== */
+    .colophon {
+      padding-top: 52px;
+      padding-bottom: 44px;
+      text-align: center;
+    }
+
+    .fin-mark {
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+
+    .fin-message {
+      margin: 0;
+      font-size: calc(14.5px * var(--text-scale));
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .fin-sign {
+      margin: 10px 0 32px;
+      font-family: var(--f-heading);
+      font-size: calc(16px * var(--text-scale));
+      letter-spacing: 0.18em;
+      color: var(--ink);
+    }
+
+    .stamp-box {
+      border-top: 1px solid var(--hairline);
+      padding-top: 30px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .stamp-kicker {
+      margin: 0;
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .stamp-sub {
+      margin: 4px 0 18px;
+      font-size: calc(13.5px * var(--text-scale));
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+    }
+
+    .stamp-choices {
+      display: inline-flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stamp-choice {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper-raise);
+      font-family: var(--f-latin);
+      font-size: 14px;
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+    }
+
+    .stamp-choice.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .stamp-pad-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stamp-pad {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--accent);
+      background: var(--paper-raise);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--f-heading);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .stamp-pad.is-pressing {
+      transform: scale(0.95);
+      background: var(--sand);
+    }
+
+    .stamp-pad.is-stamped {
+      border-style: solid;
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 18px rgba(122, 74, 0, 0.28);
+    }
+
+    .stamp-ring {
+      position: absolute;
+      inset: -4px;
+      width: calc(100% + 8px);
+      height: calc(100% + 8px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .stamp-ring circle {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-dasharray: 326.7;
+      stroke-dashoffset: 326.7;
+      transition: stroke-dashoffset 0.06s linear;
+    }
+
+    .stamp-hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+    }
+
+    /* ========================
+       Floating Controls
+       ======================== */
+    .floating-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .floating-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .font-toggle,
+    .quick-dock {
+      pointer-events: auto;
+      background: rgba(253, 252, 250, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 20px rgba(34, 39, 31, 0.1);
+    }
+
+    .font-toggle {
+      padding: 9px 14px;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .font-toggle[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .quick-dock {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .quick-dock a {
+      padding: 6px 16px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-dock a:hover {
+      background: var(--sand);
+      color: var(--accent);
+    }
+
+    .quick-dock-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--hairline);
+    }
+
+    /* ========================
+       Lightbox Modal
+       ======================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(24, 22, 19, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 82svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 80svh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 3px;
+    }
+
+    .lightbox-bar {
+      margin-top: 14px;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #f6f5f1;
+      font-family: var(--f-latin);
+      font-size: 14px;
+    }
+
+    .lightbox-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f6f5f1;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ========================
+       Desktop Adjustments (>= 768px)
+       ======================== */
+    @media (min-width: 768px) {
+      :root {
+        --page-pad: 36px;
+        --max-w: 760px;
+      }
+
+      .hero {
+        padding-top: 44px;
+        padding-bottom: 64px;
+      }
+
+      .hero-frame {
+        max-width: 480px;
+      }
+
+      .chapter {
+        padding-top: 72px;
+        padding-bottom: 68px;
+      }
+
+      .couple-grid {
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 24px;
+        margin-bottom: 52px;
+      }
+
+      .gallery-flow {
+        gap: 40px;
+      }
+
+      .photo-figure.is-featured {
+        max-width: 520px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .gallery-diptych {
+        max-width: 640px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 22px;
+      }
+
+      .cal-actions {
+        flex-direction: row;
+        max-width: 440px;
+      }
+
+      .swatch-band {
+        max-width: 440px;
+        gap: 16px;
+      }
+
+      .swatch {
+        width: 46px;
+        height: 46px;
+      }
+
+      .map-frame {
+        height: 300px;
+      }
+
+      .transit-list {
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .notes-card {
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 26px 28px;
+      }
+    }
+  </style>
+</head>
+<body class="cover-locked">
+  <!-- Opening Magazine Cover -->
+  <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="喜帖封面">
+    <div class="cover-top">
+      <span>THE WEDDING ISSUE</span>
+      <span>2027 · 01 · 31</span>
+    </div>
+
+    <div class="cover-center">
+      <p class="cover-kicker">THE WEDDING ISSUE</p>
+      <h1 class="cover-title">VOWS</h1>
+      <p class="cover-sub">a love story, in print</p>
+      <p class="cover-couple">簡源昱 &amp; 楊喩棉</p>
+      <button type="button" class="cover-cue" id="open-cover-btn">
+        <svg class="cover-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+        <span>輕觸或上滑 翻開封面</span>
+      </button>
+    </div>
+
+    <div class="cover-bottom">
+      <button type="button" class="cover-skip" id="skip-cover-btn">跳過</button>
+      <div class="cover-barcode" aria-hidden="true">
+        <div class="barcode-bars"></div>
+        <span class="barcode-label">FOREVER EDITION</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <!-- Hero Banner -->
+    <header class="hero" id="hero">
+      <div class="hero-masthead">
+        <p class="hero-issue-kicker">The Wedding Issue</p>
+        <p class="hero-vows" aria-hidden="true">VOWS</p>
+        <p class="hero-invite-line">誠摯邀請您，見證我們的婚禮</p>
+      </div>
+
+      <div class="hero-frame">
+        <img
+          src="../assets/card/hero.jpg"
+          alt="簡源昱 與 楊喩棉 的婚紗照"
+          width="1333"
+          height="2000"
+          data-lightbox="Cover"
+        />
+      </div>
+
+      <div class="hero-meta">
+        <h2 class="hero-names">簡源昱 &amp; 楊喩棉</h2>
+        <p class="hero-latin-names">YUAN &amp; MIEN</p>
+        <p class="hero-date">Issue 2027 年 1 月 31 日 · 星期日</p>
+
+        <div class="countdown" id="countdown" aria-label="婚禮倒數">
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-days">--</span>
+            <span class="countdown-unit">天</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-hours">--</span>
+            <span class="countdown-unit">時</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-mins">--</span>
+            <span class="countdown-unit">分</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cd-secs">--</span>
+            <span class="countdown-unit">秒</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: The Gallery -->
+    <section class="chapter" id="gallery">
+      <div class="chapter-head">
+        <span class="chapter-num">No.01</span>
+        <h2 class="chapter-en">The Gallery</h2>
+        <p class="chapter-zh">Pre-wedding Photos</p>
+        <p class="chapter-quote">and then, there’s us</p>
+      </div>
+
+      <p class="couple-label">新郎・新娘</p>
+      <div class="couple-grid">
+        <article class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="../assets/card/groom.jpg"
+              alt="新郎 簡源昱"
+              width="1067"
+              height="1600"
+              loading="lazy"
+              data-lightbox="Groom · 簡源昱"
+            />
+          </div>
+          <p class="portrait-role">Groom</p>
+          <p class="portrait-name">簡源昱</p>
+          <p class="portrait-en">YUAN</p>
+        </article>
+
+        <article class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="../assets/card/bride.jpg"
+              alt="新娘 楊喩棉"
+              width="1067"
+              height="1600"
+              loading="lazy"
+              data-lightbox="Bride · 楊喩棉"
+            />
+          </div>
+          <p class="portrait-role">Bride</p>
+          <p class="portrait-name">楊喩棉</p>
+          <p class="portrait-en">MIEN</p>
+        </article>
+      </div>
+
+      <div class="gallery-flow">
+        <figure class="photo-figure is-featured">
+          <div class="photo-frame">
+            <img src="../assets/card/01.jpg" alt="婚紗照 Fig. 01" width="800" height="1200" loading="lazy" data-lightbox="Fig. 01" />
+          </div>
+          <figcaption class="photo-caption"><span>Fig. 01</span><span>2027 · Issue</span></figcaption>
+        </figure>
+
+        <div class="gallery-diptych">
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img src="../assets/card/02.jpg" alt="婚紗照 Fig. 02" width="800" height="1200" loading="lazy" data-lightbox="Fig. 02" />
+            </div>
+            <figcaption class="photo-caption"><span>Fig. 02</span></figcaption>
+          </figure>
+
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img src="../assets/card/03.jpg" alt="婚紗照 Fig. 03" width="800" height="1200" loading="lazy" data-lightbox="Fig. 03" />
+            </div>
+            <figcaption class="photo-caption"><span>Fig. 03</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="photo-figure is-featured">
+          <div class="photo-frame">
+            <img src="../assets/card/04.jpg" alt="婚紗照 Fig. 04" width="800" height="1200" loading="lazy" data-lightbox="Fig. 04" />
+          </div>
+          <figcaption class="photo-caption"><span>Fig. 04</span><span>By the Sea</span></figcaption>
+        </figure>
+
+        <figure class="photo-figure is-featured">
+          <div class="photo-frame">
+            <img src="../assets/card/05.jpg" alt="婚紗照 Fig. 05" width="800" height="1200" loading="lazy" data-lightbox="Fig. 05" />
+          </div>
+          <figcaption class="photo-caption"><span>Fig. 05</span><span>Studio Portrait</span></figcaption>
+        </figure>
+
+        <div class="gallery-diptych">
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img src="../assets/card/06.jpg" alt="婚紗照 Fig. 06" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 06" />
+            </div>
+            <figcaption class="photo-caption"><span>Fig. 06</span></figcaption>
+          </figure>
+
+          <figure class="photo-figure">
+            <div class="photo-frame">
+              <img src="../assets/card/07.jpg" alt="婚紗照 Fig. 07" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 07" />
+            </div>
+            <figcaption class="photo-caption"><span>Fig. 07</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="photo-figure is-featured">
+          <div class="photo-frame">
+            <img src="../assets/card/08.jpg" alt="婚紗照 Fig. 08" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 08" />
+          </div>
+          <figcaption class="photo-caption"><span>Fig. 08</span><span>Horizon</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 2: The Day -->
+    <section class="chapter" id="details">
+      <div class="chapter-head">
+        <span class="chapter-num">No.02</span>
+        <h2 class="chapter-en">The Day</h2>
+        <p class="chapter-zh">婚禮資訊</p>
+      </div>
+
+      <p class="date-banner">2027 年 1 月 31 日（星期日）</p>
+
+      <div class="calendar-card" aria-label="2027 年 1 月月曆，標記 1 月 31 日">
+        <span class="calendar-watermark" aria-hidden="true">2027</span>
+        <div class="calendar-top">
+          <span class="calendar-mmdd">01 / 31</span>
+          <span class="calendar-ym">JANUARY 2027</span>
+        </div>
+        <div class="calendar-grid">
+          <span class="cal-weekday">日</span>
+          <span class="cal-weekday">一</span>
+          <span class="cal-weekday">二</span>
+          <span class="cal-weekday">三</span>
+          <span class="cal-weekday">四</span>
+          <span class="cal-weekday">五</span>
+          <span class="cal-weekday">六</span>
+
+          <span></span><span></span><span></span><span></span><span></span>
+          <span class="cal-day">1</span><span class="cal-day">2</span>
+          <span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span><span class="cal-day">9</span>
+          <span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day">15</span><span class="cal-day">16</span>
+          <span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span><span class="cal-day">22</span><span class="cal-day">23</span>
+          <span class="cal-day">24</span><span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span><span class="cal-day">29</span><span class="cal-day">30</span>
+          <span class="cal-day is-target" aria-label="1 月 31 日 婚禮日期">31</span>
+        </div>
+      </div>
+
+      <div class="schedule-list">
+        <div class="schedule-item">
+          <span class="schedule-time">12:00</span>
+          <span class="schedule-label">入席</span>
+        </div>
+        <div class="schedule-item">
+          <span class="schedule-time">12:16</span>
+          <span class="schedule-label">開席</span>
+        </div>
+      </div>
+
+      <div class="cal-actions">
+        <button type="button" class="btn-primary" id="apple-cal-btn">加入 Apple 日曆</button>
+        <a
+          class="btn-ghost"
+          id="google-cal-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E7%B0%A1%E6%BA%90%E6%98%B1+%26+%E6%A5%8A%E5%96%A9%E6%A3%89+%E5%A9%9A%E7%A6%AE%E5%8D%88%E5%AE%B4&dates=20270131T040000Z%2F20270131T070000Z&details=%E5%BB%B3%E5%88%A5%EF%BC%9A%E5%90%9B%E5%93%81+Collection&location=%E8%98%AD%E5%85%8B%E6%96%AF%E7%89%B9+%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%9D%BE%E7%AB%B9%E9%87%8C%E5%B4%87%E5%BE%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5347%E8%99%9F&ctz=Asia%2FTaipei"
+        >
+          加入 Google 日曆
+        </a>
+      </div>
+
+      <div class="hosts">
+        <div>男方主婚人 簡孟照、楊穠芳</div>
+        <div>暨 女方主婚人 楊國益、王淑玲 敬邀</div>
+      </div>
+    </section>
+
+    <!-- Section 3: Dress Code -->
+    <section class="chapter" id="dresscode">
+      <div class="chapter-head">
+        <h2 class="chapter-en">Dress Code</h2>
+        <p class="chapter-zh">服裝色系</p>
+      </div>
+
+      <p class="dresscode-desc">誠摯邀請您參考以下色系穿搭出席，一起讓畫面更美。</p>
+
+      <div class="swatch-band" role="list" aria-label="建議穿搭色系">
+        <span class="swatch" role="listitem" style="background-color: #e8dcc8;" title="米杏色"></span>
+        <span class="swatch" role="listitem" style="background-color: #d4bc8b;" title="香檳金"></span>
+        <span class="swatch" role="listitem" style="background-color: #c8a27a;" title="暖奶茶"></span>
+        <span class="swatch" role="listitem" style="background-color: #a67b5b;" title="焦糖棕"></span>
+        <span class="swatch" role="listitem" style="background-color: #583300;" title="深咖啡"></span>
+        <span class="swatch" role="listitem" style="background-color: #707070;" title="沉穩灰"></span>
+      </div>
+    </section>
+
+    <!-- Section 4: The Venue -->
+    <section class="chapter" id="venue">
+      <div class="chapter-head">
+        <span class="chapter-num">No.03</span>
+        <h2 class="chapter-en">The Venue</h2>
+      </div>
+
+      <h3 class="venue-title">蘭克斯特</h3>
+      <p class="venue-hall">君品 Collection</p>
+      <p class="venue-address">臺中市北屯區松竹里崇德路二段347號</p>
+
+      <div class="map-frame">
+        <iframe
+          title="蘭克斯特地圖"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=%E8%98%AD%E5%85%8B%E6%96%AF%E7%89%B9+%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%9D%BE%E7%AB%B9%E9%87%8C%E5%B4%87%E5%BE%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5347%E8%99%9F&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        ></iframe>
+      </div>
+
+      <div class="transit-list">
+        <div class="transit-row">
+          <span class="transit-tag">捷運</span>
+          <p class="transit-text">搭乘高鐵至台中站，轉乘台中捷運綠線至 捷運文心崇德站，沿崇德路步行約10分鐘（或轉乘公車）即可抵達。</p>
+        </div>
+        <div class="transit-row">
+          <span class="transit-tag">開車</span>
+          <p class="transit-text">車輛可停放於特約 松竹停車場，入口位於崇德六路（可享場地專屬停車時數折抵）。</p>
+        </div>
+      </div>
+
+      <div class="venue-nav-wrap">
+        <a
+          class="btn-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.google.com/maps/search/?api=1&query=%E8%98%AD%E5%85%8B%E6%96%AF%E7%89%B9%20%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%9D%BE%E7%AB%B9%E9%87%8C%E5%B4%87%E5%BE%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5347%E8%99%9F"
+        >
+          開啟導航
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 5: Notes -->
+    <section class="chapter" id="custom">
+      <div class="notes-card">
+        <p class="notes-kicker">Notes</p>
+        <h2 class="notes-title">停車資訊提醒</h2>
+        <p class="notes-body">宴會廳隔壁的停車場「無特約」需全額自費，開車前來的親友請勿停錯囉！</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="colophon">
+      <p class="fin-mark">— fin —</p>
+      <p class="fin-message">感謝您撥冗閱讀，期待在婚禮上與您相見。</p>
+      <p class="fin-sign">簡源昱・楊喩棉 敬上</p>
+
+      <div class="stamp-box">
+        <p class="stamp-kicker">Reader’s Colophon</p>
+        <p class="stamp-sub">全冊讀畢——蓋下你的讀者印吧</p>
+
+        <div class="stamp-choices" role="radiogroup" aria-label="選擇印章樣式">
+          <button type="button" class="stamp-choice is-active" data-stamp="百年好合" aria-checked="true" role="radio">1</button>
+          <button type="button" class="stamp-choice" data-stamp="永浴愛河" aria-checked="false" role="radio">2</button>
+          <button type="button" class="stamp-choice" data-stamp="幸福美滿" aria-checked="false" role="radio">3</button>
+        </div>
+
+        <div class="stamp-pad-wrap">
+          <button type="button" class="stamp-pad" id="stamp-pad" aria-label="按住不放，蓋下祝福印">
+            <svg class="stamp-ring" viewBox="0 0 112 112" aria-hidden="true">
+              <circle id="stamp-circle" cx="56" cy="56" r="52"></circle>
+            </svg>
+            <span id="stamp-text">按住</span>
+          </button>
+          <p class="stamp-hint" id="stamp-hint">按住不放，蓄滿即蓋印</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Controls -->
+  <div class="floating-bar">
+    <div class="floating-inner">
+      <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false" aria-label="把字放大">
+        A+ 放大
+      </button>
+
+      <nav class="quick-dock" aria-label="快捷操作">
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.google.com/maps/search/?api=1&query=%E8%98%AD%E5%85%8B%E6%96%AF%E7%89%B9%20%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%9D%BE%E7%AB%B9%E9%87%8C%E5%B4%87%E5%BE%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5347%E8%99%9F"
+        >
+          導航
+        </a>
+        <span class="quick-dock-sep" aria-hidden="true"></span>
+        <a href="#details">行事曆</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="相片預覽">
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox-bar">
+      <button type="button" class="lightbox-btn" id="lb-prev">上一張</button>
+      <span id="lb-caption"></span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="lightbox-btn" id="lb-next">下一張</button>
+        <button type="button" class="lightbox-btn" id="lb-close">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Opening Cover
+      const cover = document.getElementById("cover");
+      const openBtn = document.getElementById("open-cover-btn");
+      const skipBtn = document.getElementById("skip-cover-btn");
+
+      function openCover() {
+        if (!cover || cover.classList.contains("is-open")) return;
+        cover.classList.add("is-open");
+        document.body.classList.remove("cover-locked");
+      }
+
+      openBtn.addEventListener("click", openCover);
+      skipBtn.addEventListener("click", openCover);
+
+      let touchStartY = null;
+      cover.addEventListener("touchstart", (e) => {
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      cover.addEventListener("touchend", (e) => {
+        if (touchStartY !== null && touchStartY - e.changedTouches[0].clientY > 40) {
+          openCover();
+        }
+        touchStartY = null;
+      }, { passive: true });
+
+      // 2. Live Countdown (2027-01-31 12:00:00 GMT+8)
+      const targetTs = new Date("2027-01-31T12:00:00+08:00").getTime();
+      const elD = document.getElementById("cd-days");
+      const elH = document.getElementById("cd-hours");
+      const elM = document.getElementById("cd-mins");
+      const elS = document.getElementById("cd-secs");
+
+      function tickCountdown() {
+        const diff = Math.max(0, targetTs - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        elD.textContent = String(d);
+        elH.textContent = String(h).padStart(2, "0");
+        elM.textContent = String(m).padStart(2, "0");
+        elS.textContent = String(s).padStart(2, "0");
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      // 3. Apple Calendar (.ics download)
+      const appleCalBtn = document.getElementById("apple-cal-btn");
+      appleCalBtn.addEventListener("click", () => {
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//YuanAndMien//WeddingCard//ZH",
+          "BEGIN:VEVENT",
+          "UID:yuan-mien-wedding-20270131@wedding-card",
+          "DTSTAMP:20261224T000000Z",
+          "DTSTART:20270131T040000Z",
+          "DTEND:20270131T070000Z",
+          "SUMMARY:簡源昱 & 楊喩棉 婚禮午宴",
+          "DESCRIPTION:12:00 入席 · 12:16 開席\\n廳別：君品 Collection\\n停車：特約松竹停車場（入口位於崇德六路）",
+          "LOCATION:蘭克斯特 臺中市北屯區松竹里崇德路二段347號",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "yuan-mien-wedding-20270131.ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // 4. Font Size Toggle
+      const fontToggle = document.getElementById("font-toggle");
+      fontToggle.addEventListener("click", () => {
+        const isLarge = document.documentElement.classList.toggle("large-text");
+        fontToggle.setAttribute("aria-pressed", String(isLarge));
+        fontToggle.textContent = isLarge ? "A- 還原" : "A+ 放大";
+      });
+
+      // 5. Lightbox
+      const images = Array.from(document.querySelectorAll("img[data-lightbox]"));
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbCap = document.getElementById("lb-caption");
+      let lbIndex = 0;
+
+      function showLightbox(idx) {
+        lbIndex = (idx + images.length) % images.length;
+        const target = images[lbIndex];
+        lbImg.src = target.currentSrc || target.src;
+        lbImg.alt = target.alt;
+        lbCap.textContent = target.dataset.lightbox || "";
+        lb.classList.add("is-open");
+      }
+
+      function closeLightbox() {
+        lb.classList.remove("is-open");
+      }
+
+      images.forEach((img, idx) => {
+        img.addEventListener("click", () => showLightbox(idx));
+      });
+
+      document.getElementById("lb-prev").addEventListener("click", () => showLightbox(lbIndex - 1));
+      document.getElementById("lb-next").addEventListener("click", () => showLightbox(lbIndex + 1));
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
+        if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
+      });
+
+      // 6. Reader's Colophon Hold-to-Stamp
+      const choices = Array.from(document.querySelectorAll(".stamp-choice"));
+      const stampPad = document.getElementById("stamp-pad");
+      const stampCircle = document.getElementById("stamp-circle");
+      const stampText = document.getElementById("stamp-text");
+      const stampHint = document.getElementById("stamp-hint");
+      const CIRCUMFERENCE = 326.7;
+      let selectedBlessing = "百年好合";
+      let pressTimer = null;
+      let pressStart = 0;
+      const HOLD_MS = 700;
+
+      choices.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          choices.forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-checked", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-checked", "true");
+          selectedBlessing = btn.dataset.stamp;
+          if (stampPad.classList.contains("is-stamped")) {
+            stampText.textContent = selectedBlessing;
+          }
+        });
+      });
+
+      function startStamp(e) {
+        e.preventDefault();
+        stampPad.classList.add("is-pressing");
+        stampPad.classList.remove("is-stamped");
+        pressStart = performance.now();
+        function frame(now) {
+          const ratio = Math.min(1, (now - pressStart) / HOLD_MS);
+          stampCircle.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - ratio));
+          if (ratio >= 1) {
+            stampPad.classList.remove("is-pressing");
+            stampPad.classList.add("is-stamped");
+            stampText.textContent = selectedBlessing;
+            stampHint.textContent = "已蓋下祝福印，感謝您的祝福！";
+            pressTimer = null;
+            return;
+          }
+          pressTimer = requestAnimationFrame(frame);
+        }
+        pressTimer = requestAnimationFrame(frame);
+      }
+
+      function cancelStamp() {
+        if (!pressTimer) return;
+        cancelAnimationFrame(pressTimer);
+        pressTimer = null;
+        stampPad.classList.remove("is-pressing");
+        stampCircle.style.strokeDashoffset = String(CIRCUMFERENCE);
+      }
+
+      stampPad.addEventListener("pointerdown", startStamp);
+      stampPad.addEventListener("pointerup", cancelStamp);
+      stampPad.addEventListener("pointerleave", cancelStamp);
+      stampPad.addEventListener("pointercancel", cancelStamp);
+    })();
+  </script>
+</body>
+</html>
