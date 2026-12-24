@@ -97,8 +97,9 @@
       justify-content: space-between;
       padding: 28px 24px max(24px, env(safe-area-inset-bottom));
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-      touch-action: pan-y;
+      touch-action: none;
       user-select: none;
+      cursor: pointer;
     }
 
     .cover.is-open {
@@ -1693,19 +1694,60 @@
         document.body.classList.remove("cover-locked");
       }
 
-      openBtn.addEventListener("click", openCover);
-      skipBtn.addEventListener("click", openCover);
+      cover.addEventListener("click", openCover);
+      openBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openCover();
+      });
+      skipBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openCover();
+      });
 
-      let touchStartY = null;
-      cover.addEventListener("touchstart", (e) => {
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-      cover.addEventListener("touchend", (e) => {
-        if (touchStartY !== null && touchStartY - e.changedTouches[0].clientY > 40) {
+      // Trackpad swipe / mouse wheel on desktop
+      let wheelAccum = 0;
+      let wheelResetTimer = null;
+      cover.addEventListener("wheel", (e) => {
+        if (cover.classList.contains("is-open")) return;
+        e.preventDefault();
+        wheelAccum += Math.abs(e.deltaY);
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 220);
+        if (Math.abs(e.deltaY) >= 12 || wheelAccum >= 24) {
+          wheelAccum = 0;
           openCover();
         }
-        touchStartY = null;
+      }, { passive: false });
+
+      // Touch swipe up (mobile) & mouse drag up (desktop)
+      let dragStartY = null;
+      cover.addEventListener("touchstart", (e) => {
+        dragStartY = e.touches[0].clientY;
       }, { passive: true });
+      cover.addEventListener("touchend", (e) => {
+        if (dragStartY !== null && dragStartY - e.changedTouches[0].clientY > 36) {
+          openCover();
+        }
+        dragStartY = null;
+      }, { passive: true });
+      cover.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") dragStartY = e.clientY;
+      });
+      cover.addEventListener("pointerup", (e) => {
+        if (e.pointerType === "mouse" && dragStartY !== null && dragStartY - e.clientY > 36) {
+          openCover();
+        }
+        dragStartY = null;
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (cover.classList.contains("is-open")) return;
+        if (["ArrowDown", "ArrowUp", "PageDown", " ", "Enter", "Escape"].includes(e.key)) {
+          e.preventDefault();
+          openCover();
+        }
+      });
 
       // 2. Live Countdown (2027-01-31 12:00:00 GMT+8)
       const targetTs = new Date("2027-01-31T12:00:00+08:00").getTime();
