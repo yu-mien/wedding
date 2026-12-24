@@ -1527,7 +1527,14 @@
       </div>
 
       <div class="cal-actions">
-        <button type="button" class="btn-primary" id="apple-cal-btn">加入 Apple 日曆</button>
+        <a
+          class="btn-primary"
+          id="apple-cal-btn"
+          href="../assets/card/wedding.ics"
+          download="yuan-mien-wedding-20270131.ics"
+        >
+          加入 Apple 日曆
+        </a>
         <a
           class="btn-ghost"
           id="google-cal-btn"
@@ -1770,37 +1777,7 @@
       tickCountdown();
       setInterval(tickCountdown, 1000);
 
-      // 3. Apple Calendar (.ics download)
-      const appleCalBtn = document.getElementById("apple-cal-btn");
-      appleCalBtn.addEventListener("click", () => {
-        const ics = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//YuanAndMien//WeddingCard//ZH",
-          "BEGIN:VEVENT",
-          "UID:yuan-mien-wedding-20270131@wedding-card",
-          "DTSTAMP:20261224T000000Z",
-          "DTSTART:20270131T040000Z",
-          "DTEND:20270131T070000Z",
-          "SUMMARY:簡源昱 & 楊喩棉 婚禮午宴",
-          "DESCRIPTION:12:00 入席 · 12:16 開席\\n廳別：君品 Collection\\n停車：特約松竹停車場（入口位於崇德六路）",
-          "LOCATION:蘭克斯特 臺中市北屯區松竹里崇德路二段347號",
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "yuan-mien-wedding-20270131.ics";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-
-      // 4. Font Size Toggle
+      // 3. Font Size Toggle
       const fontToggle = document.getElementById("font-toggle");
       fontToggle.addEventListener("click", () => {
         const isLarge = document.documentElement.classList.toggle("large-text");
