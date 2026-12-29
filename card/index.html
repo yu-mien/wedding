@@ -1789,12 +1789,21 @@
       const openBtn = document.getElementById("open-cover-btn");
       const skipBtn = document.getElementById("skip-cover-btn");
 
+      let coverOpenedAt = 0;
       function openCover() {
         if (!cover || cover.classList.contains("is-open")) return;
         cover.classList.add("is-open");
+        cover.setAttribute("aria-hidden", "true");
         document.body.classList.remove("cover-locked");
         document.documentElement.classList.remove("cover-locked");
+        coverOpenedAt = Date.now();
+        window.scrollTo(0, 0);
       }
+      // Swallow the tail of the opening gesture (wheel / swipe momentum)
+      // so guests land at the top of the invitation, not mid-page.
+      document.addEventListener("wheel", (e) => {
+        if (coverOpenedAt && Date.now() - coverOpenedAt < 600) e.preventDefault();
+      }, { passive: false, capture: true });
 
       cover.addEventListener("click", openCover);
       openBtn.addEventListener("click", (e) => {
