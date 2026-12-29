@@ -359,6 +359,21 @@
       white-space: nowrap;
     }
 
+    /* Smaller, elegant ampersand between the names */
+    .amp {
+      font-family: var(--f-vows-title);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 0.62em;
+      letter-spacing: 0;
+      vertical-align: 0.1em;
+    }
+
+    .hero-latin-names .amp {
+      font-size: 0.72em;
+      vertical-align: 0.04em;
+    }
+
     .hero-latin-names {
       margin: 6px 0 0;
       font-family: var(--f-vows-title);
@@ -413,7 +428,7 @@
 
     .countdown-num {
       font-family: var(--f-latin);
-      font-size: calc(34px * var(--text-scale));
+      font-size: calc(30px * var(--text-scale));
       line-height: 1.15;
       color: #fff;
       font-variant-numeric: tabular-nums;
@@ -1367,7 +1382,7 @@
       <p class="cover-kicker">THE WEDDING ISSUE</p>
       <h1 class="cover-title">VOWS</h1>
       <p class="cover-sub">a love story, in print</p>
-      <p class="cover-couple">簡源昱 &amp; 楊喩棉</p>
+      <p class="cover-couple">簡源昱 <span class="amp">&amp;</span> 楊喩棉</p>
       <button type="button" class="cover-cue" id="open-cover-btn">
         <span>輕觸或上滑　翻開封面</span>
         <svg class="cover-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1406,8 +1421,8 @@
 
         <div class="hero-meta">
           <p class="hero-invite-line">誠摯邀請您，見證我們的婚禮</p>
-          <h2 class="hero-names">簡源昱 &amp; 楊喩棉</h2>
-          <p class="hero-latin-names">YUAN &amp; MIEN</p>
+          <h2 class="hero-names">簡源昱 <span class="amp">&amp;</span> 楊喩棉</h2>
+          <p class="hero-latin-names">YUAN <span class="amp">&amp;</span> MIEN</p>
           <p class="hero-date"><span class="date-italic">Issue 2027</span> 年 <span class="date-italic">1</span> 月 <span class="date-italic">31</span> 日 · 星期日</p>
 
           <div class="countdown" id="countdown" aria-label="婚禮倒數">
