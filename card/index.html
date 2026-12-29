@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://yu-mien.github.io/wedding/assets/card/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Libre+Bodoni:ital,wght@1,400;1,500&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=EB+Garamond:ital,wght@1,500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Libre+Bodoni:ital,wght@1,400;1,500&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=EB+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f6f5f1;
@@ -375,19 +375,19 @@
       white-space: nowrap;
     }
 
-    /* Smaller, elegant ampersand between the names */
+    /* Smaller, upright elegant ampersand between the names (reference style) */
     .amp {
       font-family: "EB Garamond", serif;
-      font-style: italic;
+      font-style: normal;
       font-weight: 500;
-      font-size: 0.62em;
+      font-size: 0.72em;
       letter-spacing: 0;
-      vertical-align: 0.1em;
+      vertical-align: 0.02em;
     }
 
     .hero-latin-names .amp {
-      font-size: 0.72em;
-      vertical-align: 0.04em;
+      font-size: 0.85em;
+      vertical-align: 0;
     }
 
     .hero-latin-names {
@@ -416,9 +416,18 @@
       font-weight: 500;
     }
 
+    /* Date numerals upright (not italic), letterspaced like the reference */
+    .hero-date .date-num {
+      font-family: "EB Garamond", serif;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 1.08em;
+      letter-spacing: 0.18em;
+    }
+
     .countdown {
       margin: 12px auto 0;
-      max-width: 400px;
+      width: min(252px, 68vw);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 6px 0 0;
@@ -436,15 +445,15 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 12%;
-      height: 76%;
+      top: 6%;
+      height: 88%;
       width: 1px;
       background: rgba(255, 255, 255, 0.4);
     }
 
     .countdown-num {
       font-family: var(--f-latin);
-      font-size: calc(27px * var(--text-scale));
+      font-size: calc(26px * var(--text-scale));
       line-height: 1.15;
       color: #fff;
       font-variant-numeric: tabular-nums;
@@ -724,18 +733,20 @@
       position: relative;
       color: var(--accent-ink);
       font-weight: 500;
+      padding-bottom: 8px;
       z-index: 1;
     }
 
+    /* Heart-shaped marker behind the wedding day (reference style) */
     .cal-day.is-target::before {
       content: "";
       position: absolute;
-      inset: 1px auto auto 50%;
+      inset: -1px auto auto 50%;
       transform: translateX(-50%);
-      width: 30px;
-      height: 30px;
+      width: 36px;
+      height: 34px;
       background: var(--accent);
-      border-radius: 50%;
+      clip-path: path("M18 31.5 C7 23 2 17 2 11 C2 5.5 6 2 10.5 2 C14 2 17 4.3 18 6.8 C19 4.3 22 2 25.5 2 C30 2 34 5.5 34 11 C34 17 29 23 18 31.5 Z");
       z-index: -1;
     }
 
@@ -1443,7 +1454,7 @@
           <p class="hero-invite-line">誠摯邀請您，見證我們的婚禮</p>
           <h2 class="hero-names">簡源昱 <span class="amp">&amp;</span> 楊喩棉</h2>
           <p class="hero-latin-names">YUAN <span class="amp">&amp;</span> MIEN</p>
-          <p class="hero-date"><span class="date-italic">Issue 2027</span> 年 <span class="date-italic">1</span> 月 <span class="date-italic">31</span> 日 · 星期日</p>
+          <p class="hero-date"><span class="date-italic">Issue</span> <span class="date-num">2027</span> 年 <span class="date-num">1</span> 月 <span class="date-num">31</span> 日 · 星期日</p>
 
           <div class="countdown" id="countdown" aria-label="婚禮倒數">
             <div class="countdown-item">
@@ -1529,7 +1540,7 @@
 
           <figure class="photo-figure">
             <div class="photo-frame">
-              <img src="../assets/card/03.jpg" alt="婚紗照 Fig. 03" width="800" height="1200" loading="lazy" data-lightbox="Fig. 03" />
+              <img src="../assets/card/fig03-studio.jpg" alt="婚紗照 Fig. 03" width="800" height="1200" loading="lazy" data-lightbox="Fig. 03" />
             </div>
             <figcaption class="photo-caption"><span>Fig. 03</span></figcaption>
           </figure>
