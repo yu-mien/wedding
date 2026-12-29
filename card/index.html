@@ -68,6 +68,7 @@
     body.cover-locked {
       overflow: hidden;
       height: 100svh;
+      overscroll-behavior: none;
     }
 
     img {
@@ -100,6 +101,7 @@
       padding: 30px 18px max(24px, env(safe-area-inset-bottom));
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
       touch-action: none;
+      overscroll-behavior: none;
       user-select: none;
       cursor: pointer;
     }
@@ -1801,26 +1803,40 @@
         }
       }, { passive: false });
 
-      // Touch swipe up (mobile) & mouse drag up (desktop)
+      // Swipe / drag up to open. Detect during the move, not only on release:
+      // in-app browsers (LINE on iOS) can swallow touchend/pointerup after a
+      // swipe, so waiting for release leaves the cover stuck.
       let dragStartY = null;
+      function dragMoved(clientY) {
+        if (dragStartY !== null && dragStartY - clientY > 24) {
+          dragStartY = null;
+          openCover();
+        }
+      }
       cover.addEventListener("touchstart", (e) => {
         dragStartY = e.touches[0].clientY;
       }, { passive: true });
+      cover.addEventListener("touchmove", (e) => {
+        // Keep the webview from taking over the gesture (overscroll / pull).
+        e.preventDefault();
+        dragMoved(e.touches[0].clientY);
+      }, { passive: false });
       cover.addEventListener("touchend", (e) => {
-        if (dragStartY !== null && dragStartY - e.changedTouches[0].clientY > 36) {
-          openCover();
-        }
+        dragMoved(e.changedTouches[0].clientY);
         dragStartY = null;
       }, { passive: true });
+      cover.addEventListener("touchcancel", () => { dragStartY = null; }, { passive: true });
       cover.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse") dragStartY = e.clientY;
+        dragStartY = e.clientY;
+      });
+      cover.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || e.buttons) dragMoved(e.clientY);
       });
       cover.addEventListener("pointerup", (e) => {
-        if (e.pointerType === "mouse" && dragStartY !== null && dragStartY - e.clientY > 36) {
-          openCover();
-        }
+        dragMoved(e.clientY);
         dragStartY = null;
       });
+      cover.addEventListener("pointercancel", () => { dragStartY = null; });
 
       // Keyboard navigation
       document.addEventListener("keydown", (e) => {
