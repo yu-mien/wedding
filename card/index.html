@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://yu-mien.github.io/wedding/assets/card/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Libre+Bodoni:ital,wght@1,400;1,500&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Libre+Bodoni:ital,wght@1,400;1,500&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=EB+Garamond:ital,wght@1,500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f6f5f1;
@@ -368,8 +368,8 @@
       font-family: var(--f-body);
       font-size: clamp(38px, 10.5vw, 62px);
       font-weight: 400;
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
+      letter-spacing: 0.13em;
+      padding-left: 0.13em;
       color: #fff;
       line-height: 1.25;
       white-space: nowrap;
@@ -377,7 +377,7 @@
 
     /* Smaller, elegant ampersand between the names */
     .amp {
-      font-family: "Libre Bodoni", serif;
+      font-family: "EB Garamond", serif;
       font-style: italic;
       font-weight: 500;
       font-size: 0.62em;
@@ -392,7 +392,7 @@
 
     .hero-latin-names {
       margin: 6px 0 0;
-      font-family: "Libre Bodoni", serif;
+      font-family: "EB Garamond", serif;
       font-style: italic;
       font-weight: 500;
       font-size: clamp(15px, 4.2vw, 20px);
@@ -411,7 +411,7 @@
     }
 
     .hero-date .date-italic {
-      font-family: "Libre Bodoni", serif;
+      font-family: "EB Garamond", serif;
       font-style: italic;
       font-weight: 500;
     }
@@ -421,7 +421,7 @@
       max-width: 400px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 8px 0 0;
+      padding: 6px 0 0;
     }
 
     .countdown-item {
@@ -429,30 +429,32 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
     }
 
     .countdown-item + .countdown-item::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 15%;
-      height: 70%;
+      top: 12%;
+      height: 76%;
       width: 1px;
       background: rgba(255, 255, 255, 0.4);
     }
 
     .countdown-num {
       font-family: var(--f-latin);
-      font-size: calc(30px * var(--text-scale));
+      font-size: calc(27px * var(--text-scale));
       line-height: 1.15;
       color: #fff;
       font-variant-numeric: tabular-nums;
     }
 
     .countdown-unit {
-      font-size: 11.5px;
-      letter-spacing: 0.14em;
+      font-size: 11px;
+      line-height: 1.3;
+      letter-spacing: 0.18em;
+      padding-left: 0.18em;
       color: rgba(255, 255, 255, 0.88);
     }
 
