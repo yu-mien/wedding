@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://yu-mien.github.io/wedding/assets/card/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f6f5f1;
@@ -27,6 +27,7 @@
       --f-body: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
       --f-latin: "Bodoni Moda", Georgia, "Times New Roman", serif;
       --f-masthead: "Cinzel", Georgia, "Palatino Linotype", serif;
+      --f-vows: "Playfair Display", "Bodoni Moda", Georgia, serif;
       --radius-sm: 4px;
       --radius-md: 8px;
       --radius-pill: 999px;
@@ -95,7 +96,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 28px 24px max(24px, env(safe-area-inset-bottom));
+      padding: 30px 18px max(24px, env(safe-area-inset-bottom));
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
       touch-action: none;
       user-select: none;
@@ -108,67 +109,60 @@
       pointer-events: none;
     }
 
-    .cover-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--f-masthead);
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      color: var(--ink-soft);
-      border-bottom: 1px solid var(--hairline);
-      padding-bottom: 12px;
-    }
-
     .cover-center {
+      flex: 1;
+      width: 100%;
       text-align: center;
-      padding: 24px 0;
+      padding: 17svh 0 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .cover-kicker {
+      margin: 0;
       font-family: var(--f-masthead);
-      font-size: 11px;
-      letter-spacing: 0.32em;
-      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      color: var(--ink-soft);
       text-transform: uppercase;
     }
 
     .cover-title {
-      margin: 0;
-      font-family: var(--f-masthead);
-      font-size: clamp(54px, 16vw, 84px);
-      font-weight: 400;
-      letter-spacing: 0.16em;
-      line-height: 1.05;
+      margin: 2px 0 0;
+      width: 100%;
+      font-family: var(--f-vows);
+      font-size: clamp(84px, 24.5vw, 220px);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 0.98;
       color: var(--ink);
-      padding-left: 0.16em;
+      white-space: nowrap;
     }
 
     .cover-sub {
-      margin: 0;
-      font-family: var(--f-latin);
+      margin: 4px 0 0;
+      font-family: var(--f-vows);
       font-style: italic;
-      font-size: 15px;
-      letter-spacing: 0.08em;
+      font-weight: 500;
+      font-size: clamp(19px, 5.4vw, 30px);
+      letter-spacing: 0.06em;
       color: var(--ink-soft);
     }
 
     .cover-couple {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--hairline);
+      margin: 26px 0 0;
       font-family: var(--f-heading);
-      font-size: 17px;
-      letter-spacing: 0.22em;
-      color: var(--ink);
+      font-size: clamp(15px, 4.2vw, 19px);
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--ink-soft);
     }
 
     .cover-cue {
-      margin-top: 28px;
+      margin-top: 34px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -176,9 +170,9 @@
       background: none;
       border: none;
       padding: 10px 18px;
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      color: var(--accent);
+      font-size: 15px;
+      letter-spacing: 0.3em;
+      color: var(--ink-soft);
     }
 
     .cover-chevron {
@@ -196,35 +190,36 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      border-top: 1px solid var(--hairline);
-      padding-top: 14px;
+      padding: 0 8px 10px;
     }
 
     .cover-skip {
       background: none;
-      border: 1px solid var(--hairline-strong);
-      border-radius: var(--radius-pill);
-      padding: 6px 14px;
-      font-size: 12px;
-      letter-spacing: 0.14em;
+      border: none;
+      padding: 10px 6px;
+      font-family: var(--f-heading);
+      font-size: 16px;
+      letter-spacing: 0.34em;
       color: var(--ink-soft);
     }
 
     .cover-skip:hover {
-      border-color: var(--accent);
       color: var(--accent);
     }
 
     .cover-barcode {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--hairline-strong);
+      padding: 10px 14px 8px;
     }
 
     .barcode-bars {
-      width: 78px;
-      height: 22px;
+      width: 118px;
+      height: 34px;
       background: repeating-linear-gradient(
         90deg,
         var(--ink) 0 2px,
@@ -236,13 +231,13 @@
         var(--ink) 13px 14px,
         transparent 14px 17px
       );
-      opacity: 0.72;
+      opacity: 0.88;
     }
 
     .barcode-label {
       font-family: var(--f-masthead);
-      font-size: 9px;
-      letter-spacing: 0.22em;
+      font-size: 10px;
+      letter-spacing: 0.24em;
       color: var(--ink-soft);
     }
 
@@ -263,103 +258,129 @@
     }
 
     /* ========================
-       Hero (Uncropped 2:3 Editorial Cover)
+       Hero (Full-bleed Editorial Cover)
        ======================== */
-    .hero {
-      padding-top: 28px;
-      padding-bottom: 48px;
+    .page-shell header.hero {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: 100svh;
+      min-height: 600px;
+      padding: 0;
+      overflow: hidden;
       text-align: center;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .hero-masthead {
-      padding-bottom: 18px;
-    }
-
-    .hero-issue-kicker {
-      font-family: var(--f-masthead);
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 6px;
-    }
-
-    .hero-vows {
-      margin: 0;
-      font-family: var(--f-masthead);
-      font-size: clamp(38px, 11vw, 56px);
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      padding-left: 0.2em;
-      line-height: 1.05;
-      color: var(--ink);
-    }
-
-    .hero-invite-line {
-      margin: 10px 0 0;
-      font-size: calc(13.5px * var(--text-scale));
-      letter-spacing: 0.16em;
-      color: var(--ink-soft);
+      color: #fff;
+      background: #2a2622;
+      border-bottom: none;
     }
 
     .hero-frame {
-      margin: 0 auto;
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      background: var(--sand);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(34, 39, 31, 0.08);
+      position: absolute;
+      inset: 0;
     }
 
     .hero-frame img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      /* Faces sit in the upper third of hero.jpg; keep them in frame
+         when wide viewports crop the portrait photo vertically. */
+      object-position: 50% 27%;
       cursor: zoom-in;
     }
 
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(26px, env(safe-area-inset-top)) 20px 104px;
+      background: linear-gradient(
+        to bottom,
+        rgba(24, 20, 16, 0.42) 0%,
+        rgba(24, 20, 16, 0.08) 30%,
+        rgba(24, 20, 16, 0) 48%,
+        rgba(24, 20, 16, 0.34) 72%,
+        rgba(24, 20, 16, 0.74) 100%
+      );
+      pointer-events: none;
+      text-shadow: 0 1px 14px rgba(24, 20, 16, 0.45);
+    }
+
+    .hero-issue-kicker {
+      font-family: var(--f-masthead);
+      font-size: 12px;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0 0 4px;
+    }
+
+    .hero-vows {
+      margin: 0;
+      font-family: var(--f-vows);
+      font-size: clamp(88px, 25vw, 210px);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 0.98;
+      color: #fff;
+      white-space: nowrap;
+    }
+
     .hero-meta {
-      margin-top: 24px;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hero-invite-line {
+      margin: 0;
+      font-size: calc(15px * var(--text-scale));
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      color: rgba(255, 255, 255, 0.95);
     }
 
     .hero-names {
-      margin: 0;
-      font-family: var(--f-heading);
-      font-size: clamp(26px, 7.2vw, 34px);
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      color: var(--ink);
-      line-height: 1.3;
+      margin: 10px 0 0;
+      font-family: var(--f-body);
+      font-size: clamp(38px, 10.5vw, 62px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
+      color: #fff;
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
     .hero-latin-names {
-      margin: 6px 0 0;
-      font-family: var(--f-masthead);
-      font-size: 12px;
-      letter-spacing: 0.34em;
-      padding-left: 0.34em;
-      color: var(--accent);
+      margin: 8px 0 0;
+      font-family: var(--f-vows);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(15px, 4.2vw, 20px);
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .hero-date {
-      margin: 14px 0 0;
-      font-family: var(--f-heading);
-      font-size: calc(14.5px * var(--text-scale));
-      letter-spacing: 0.12em;
-      color: var(--ink-soft);
+      margin: 18px 0 0;
+      font-family: var(--f-vows), var(--f-body);
+      font-style: italic;
+      font-size: calc(16px * var(--text-scale));
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.95);
     }
 
     .countdown {
-      margin: 22px auto 0;
-      max-width: 340px;
+      margin: 20px auto 0;
+      max-width: 400px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      padding: 12px 0;
+      padding: 8px 0 0;
     }
 
     .countdown-item {
@@ -377,21 +398,21 @@
       top: 15%;
       height: 70%;
       width: 1px;
-      background: var(--hairline);
+      background: rgba(255, 255, 255, 0.4);
     }
 
     .countdown-num {
       font-family: var(--f-latin);
-      font-size: calc(24px * var(--text-scale));
+      font-size: calc(34px * var(--text-scale));
       line-height: 1.15;
-      color: var(--ink);
+      color: #fff;
       font-variant-numeric: tabular-nums;
     }
 
     .countdown-unit {
-      font-size: 11px;
+      font-size: 11.5px;
       letter-spacing: 0.14em;
-      color: var(--ink-soft);
+      color: rgba(255, 255, 255, 0.88);
     }
 
     /* ========================
@@ -676,11 +697,10 @@
     }
 
     .schedule-list {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       margin: 0 auto 24px;
-      padding: 16px 0;
+      padding: 20px 0 18px;
       max-width: 360px;
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
@@ -690,20 +710,26 @@
       text-align: center;
     }
 
+    .schedule-item + .schedule-item {
+      border-left: 1px solid var(--hairline);
+    }
+
     .schedule-time {
       display: block;
       font-family: var(--f-latin);
-      font-size: calc(22px * var(--text-scale));
+      font-size: calc(34px * var(--text-scale));
       color: var(--accent);
-      line-height: 1.2;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
     }
 
     .schedule-label {
       display: block;
-      margin-top: 4px;
-      font-size: calc(13.5px * var(--text-scale));
-      letter-spacing: 0.16em;
-      color: var(--ink);
+      margin-top: 6px;
+      font-size: calc(12.5px * var(--text-scale));
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      color: var(--ink-soft);
     }
 
     .cal-actions {
@@ -881,8 +907,20 @@
     }
 
     .venue-nav-wrap {
-      max-width: 360px;
+      max-width: 440px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .venue-nav-wrap .btn-primary,
+    .venue-nav-wrap .btn-ghost {
+      min-height: 50px;
+      padding: 12px 8px;
+      font-size: calc(13.5px * var(--text-scale));
+      letter-spacing: 0.06em;
+      text-align: center;
     }
 
     /* ========================
@@ -1223,13 +1261,13 @@
         --max-w: 760px;
       }
 
-      .hero {
-        padding-top: 44px;
-        padding-bottom: 64px;
+      .hero-frame img {
+        object-position: 50% 30%;
       }
 
-      .hero-frame {
-        max-width: 480px;
+      .hero-overlay {
+        padding-left: 40px;
+        padding-right: 40px;
       }
 
       .chapter {
@@ -1301,21 +1339,16 @@
 <body class="cover-locked">
   <!-- Opening Magazine Cover -->
   <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="喜帖封面">
-    <div class="cover-top">
-      <span>THE WEDDING ISSUE</span>
-      <span>2027 · 01 · 31</span>
-    </div>
-
     <div class="cover-center">
       <p class="cover-kicker">THE WEDDING ISSUE</p>
       <h1 class="cover-title">VOWS</h1>
       <p class="cover-sub">a love story, in print</p>
       <p class="cover-couple">簡源昱 &amp; 楊喩棉</p>
       <button type="button" class="cover-cue" id="open-cover-btn">
+        <span>輕觸或上滑　翻開封面</span>
         <svg class="cover-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
-        <span>輕觸或上滑 翻開封面</span>
       </button>
     </div>
 
@@ -1331,12 +1364,6 @@
   <main class="page-shell">
     <!-- Hero Banner -->
     <header class="hero" id="hero">
-      <div class="hero-masthead">
-        <p class="hero-issue-kicker">The Wedding Issue</p>
-        <p class="hero-vows" aria-hidden="true">VOWS</p>
-        <p class="hero-invite-line">誠摯邀請您，見證我們的婚禮</p>
-      </div>
-
       <div class="hero-frame">
         <img
           src="../assets/card/hero.jpg"
@@ -1347,27 +1374,35 @@
         />
       </div>
 
-      <div class="hero-meta">
-        <h2 class="hero-names">簡源昱 &amp; 楊喩棉</h2>
-        <p class="hero-latin-names">YUAN &amp; MIEN</p>
-        <p class="hero-date">Issue 2027 年 1 月 31 日 · 星期日</p>
+      <div class="hero-overlay">
+        <div class="hero-masthead">
+          <p class="hero-issue-kicker">The Wedding Issue</p>
+          <p class="hero-vows" aria-hidden="true">VOWS</p>
+        </div>
 
-        <div class="countdown" id="countdown" aria-label="婚禮倒數">
-          <div class="countdown-item">
-            <span class="countdown-num" id="cd-days">--</span>
-            <span class="countdown-unit">天</span>
-          </div>
-          <div class="countdown-item">
-            <span class="countdown-num" id="cd-hours">--</span>
-            <span class="countdown-unit">時</span>
-          </div>
-          <div class="countdown-item">
-            <span class="countdown-num" id="cd-mins">--</span>
-            <span class="countdown-unit">分</span>
-          </div>
-          <div class="countdown-item">
-            <span class="countdown-num" id="cd-secs">--</span>
-            <span class="countdown-unit">秒</span>
+        <div class="hero-meta">
+          <p class="hero-invite-line">誠摯邀請您，見證我們的婚禮</p>
+          <h2 class="hero-names">簡源昱 &amp; 楊喩棉</h2>
+          <p class="hero-latin-names">YUAN &amp; MIEN</p>
+          <p class="hero-date">Issue 2027 年 1 月 31 日 · 星期日</p>
+
+          <div class="countdown" id="countdown" aria-label="婚禮倒數">
+            <div class="countdown-item">
+              <span class="countdown-num" id="cd-days">--</span>
+              <span class="countdown-unit">天</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-num" id="cd-hours">--</span>
+              <span class="countdown-unit">時</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-num" id="cd-mins">--</span>
+              <span class="countdown-unit">分</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-num" id="cd-secs">--</span>
+              <span class="countdown-unit">秒</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1443,39 +1478,32 @@
 
         <figure class="photo-figure is-featured">
           <div class="photo-frame">
-            <img src="../assets/card/04.jpg" alt="婚紗照 Fig. 04" width="800" height="1200" loading="lazy" data-lightbox="Fig. 04" />
+            <img src="../assets/card/05.jpg" alt="婚紗照 Fig. 04" width="800" height="1200" loading="lazy" data-lightbox="Fig. 04" />
           </div>
-          <figcaption class="photo-caption"><span>Fig. 04</span><span>By the Sea</span></figcaption>
-        </figure>
-
-        <figure class="photo-figure is-featured">
-          <div class="photo-frame">
-            <img src="../assets/card/05.jpg" alt="婚紗照 Fig. 05" width="800" height="1200" loading="lazy" data-lightbox="Fig. 05" />
-          </div>
-          <figcaption class="photo-caption"><span>Fig. 05</span><span>Studio Portrait</span></figcaption>
+          <figcaption class="photo-caption"><span>Fig. 04</span><span>Studio Portrait</span></figcaption>
         </figure>
 
         <div class="gallery-diptych">
           <figure class="photo-figure">
             <div class="photo-frame">
-              <img src="../assets/card/06.jpg" alt="婚紗照 Fig. 06" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 06" />
+              <img src="../assets/card/06.jpg" alt="婚紗照 Fig. 05" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 05" />
             </div>
-            <figcaption class="photo-caption"><span>Fig. 06</span></figcaption>
+            <figcaption class="photo-caption"><span>Fig. 05</span></figcaption>
           </figure>
 
           <figure class="photo-figure">
             <div class="photo-frame">
-              <img src="../assets/card/07.jpg" alt="婚紗照 Fig. 07" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 07" />
+              <img src="../assets/card/07.jpg" alt="婚紗照 Fig. 06" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 06" />
             </div>
-            <figcaption class="photo-caption"><span>Fig. 07</span></figcaption>
+            <figcaption class="photo-caption"><span>Fig. 06</span></figcaption>
           </figure>
         </div>
 
         <figure class="photo-figure is-featured">
           <div class="photo-frame">
-            <img src="../assets/card/08.jpg" alt="婚紗照 Fig. 08" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 08" />
+            <img src="../assets/card/08.jpg" alt="婚紗照 Fig. 07" width="1067" height="1600" loading="lazy" data-lightbox="Fig. 07" />
           </div>
-          <figcaption class="photo-caption"><span>Fig. 08</span><span>Horizon</span></figcaption>
+          <figcaption class="photo-caption"><span>Fig. 07</span><span>Horizon</span></figcaption>
         </figure>
       </div>
     </section>
@@ -1609,7 +1637,16 @@
           rel="noopener noreferrer"
           href="https://www.google.com/maps/search/?api=1&query=%E8%98%AD%E5%85%8B%E6%96%AF%E7%89%B9%20%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%9D%BE%E7%AB%B9%E9%87%8C%E5%B4%87%E5%BE%B7%E8%B7%AF%E4%BA%8C%E6%AE%B5347%E8%99%9F"
         >
-          開啟導航
+          導航至蘭克斯特
+        </a>
+        <a
+          class="btn-ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.google.com/maps/dir/?api=1&destination=24.180249%2C120.683083"
+          aria-label="導航至特約停車場（松竹停車場，梅川東路五段與崇德六路口）"
+        >
+          導航至特約停車場
         </a>
       </div>
     </section>
