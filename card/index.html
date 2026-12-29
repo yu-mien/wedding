@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="cover-locked">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,6 +68,18 @@
     body.cover-locked {
       overflow: hidden;
       height: 100svh;
+      overscroll-behavior: none;
+    }
+
+    /* While the cover is up the page behind it must not scroll at all,
+       otherwise in-app webviews (LINE on iOS) claim the swipe as a page
+       scroll and the cover never sees the gesture. */
+    html.cover-locked,
+    html.cover-locked body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      overflow: hidden;
       overscroll-behavior: none;
     }
 
@@ -1776,6 +1788,7 @@
         if (!cover || cover.classList.contains("is-open")) return;
         cover.classList.add("is-open");
         document.body.classList.remove("cover-locked");
+        document.documentElement.classList.remove("cover-locked");
       }
 
       cover.addEventListener("click", openCover);
@@ -1808,7 +1821,7 @@
       // swipe, so waiting for release leaves the cover stuck.
       let dragStartY = null;
       function dragMoved(clientY) {
-        if (dragStartY !== null && dragStartY - clientY > 24) {
+        if (dragStartY !== null && dragStartY - clientY > 12) {
           dragStartY = null;
           openCover();
         }
@@ -1816,11 +1829,13 @@
       cover.addEventListener("touchstart", (e) => {
         dragStartY = e.touches[0].clientY;
       }, { passive: true });
-      cover.addEventListener("touchmove", (e) => {
-        // Keep the webview from taking over the gesture (overscroll / pull).
+      // Capture on document so the webview cannot claim the swipe as a
+      // page scroll before the cover sees it.
+      document.addEventListener("touchmove", (e) => {
+        if (cover.classList.contains("is-open")) return;
         e.preventDefault();
-        dragMoved(e.touches[0].clientY);
-      }, { passive: false });
+        if (e.touches[0]) dragMoved(e.touches[0].clientY);
+      }, { passive: false, capture: true });
       cover.addEventListener("touchend", (e) => {
         dragMoved(e.changedTouches[0].clientY);
         dragStartY = null;
