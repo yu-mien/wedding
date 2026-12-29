@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://yu-mien.github.io/wedding/assets/card/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,500;1,600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f6f5f1;
@@ -27,7 +27,7 @@
       --f-body: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
       --f-latin: "Bodoni Moda", Georgia, "Times New Roman", serif;
       --f-masthead: "Cinzel", Georgia, "Palatino Linotype", serif;
-      --f-vows: "Playfair Display", "Bodoni Moda", Georgia, serif;
+      --f-vows: "Bodoni Moda", Didot, "Bodoni MT", Georgia, serif;
       --radius-sm: 4px;
       --radius-md: 8px;
       --radius-pill: 999px;
@@ -295,7 +295,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: max(26px, env(safe-area-inset-top)) 20px 104px;
+      padding: max(26px, env(safe-area-inset-top)) 20px 68px;
       background: linear-gradient(
         to bottom,
         rgba(24, 20, 16, 0.42) 0%,
@@ -344,10 +344,10 @@
     }
 
     .hero-names {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       font-family: var(--f-body);
       font-size: clamp(38px, 10.5vw, 62px);
-      font-weight: 600;
+      font-weight: 400;
       letter-spacing: 0.08em;
       padding-left: 0.08em;
       color: #fff;
@@ -356,7 +356,7 @@
     }
 
     .hero-latin-names {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       font-family: var(--f-vows);
       font-style: italic;
       font-weight: 500;
@@ -367,16 +367,22 @@
     }
 
     .hero-date {
-      margin: 18px 0 0;
-      font-family: var(--f-vows), var(--f-body);
-      font-style: italic;
+      margin: 12px 0 0;
+      font-family: var(--f-body);
+      font-style: normal;
       font-size: calc(16px * var(--text-scale));
       letter-spacing: 0.2em;
       color: rgba(255, 255, 255, 0.95);
     }
 
+    .hero-date .date-italic {
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-weight: 500;
+    }
+
     .countdown {
-      margin: 20px auto 0;
+      margin: 12px auto 0;
       max-width: 400px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1068,12 +1074,12 @@
       justify-content: center;
       padding: 14px;
       text-align: center;
-      font-family: var(--f-vows);
-      font-style: italic;
-      font-weight: 600;
+      font-family: var(--f-body);
+      font-style: normal;
+      font-weight: 400;
       font-size: 13px;
       line-height: 1.35;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.1em;
       color: var(--accent);
       user-select: none;
       -webkit-user-select: none;
@@ -1092,6 +1098,10 @@
     }
 
     .stamp-pad.is-stamped {
+      font-family: var(--f-latin);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.02em;
       border-style: solid;
       background: var(--accent);
       color: var(--accent-ink);
@@ -1394,7 +1404,7 @@
           <p class="hero-invite-line">誠摯邀請您，見證我們的婚禮</p>
           <h2 class="hero-names">簡源昱 &amp; 楊喩棉</h2>
           <p class="hero-latin-names">YUAN &amp; MIEN</p>
-          <p class="hero-date">Issue 2027 年 1 月 31 日 · 星期日</p>
+          <p class="hero-date"><span class="date-italic">Issue 2027</span> 年 <span class="date-italic">1</span> 月 <span class="date-italic">31</span> 日 · 星期日</p>
 
           <div class="countdown" id="countdown" aria-label="婚禮倒數">
             <div class="countdown-item">
