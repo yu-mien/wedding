@@ -1066,14 +1066,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--f-heading);
-      font-size: 14px;
-      letter-spacing: 0.16em;
+      padding: 14px;
+      text-align: center;
+      font-family: var(--f-vows);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
       color: var(--accent);
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
       transition: transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    #stamp-text {
+      max-width: 76px;
+      overflow-wrap: break-word;
     }
 
     .stamp-pad.is-pressing {
@@ -1671,9 +1681,9 @@
         <p class="stamp-sub">全冊讀畢——蓋下你的讀者印吧</p>
 
         <div class="stamp-choices" role="radiogroup" aria-label="選擇印章樣式">
-          <button type="button" class="stamp-choice is-active" data-stamp="百年好合" aria-checked="true" role="radio">1</button>
-          <button type="button" class="stamp-choice" data-stamp="永浴愛河" aria-checked="false" role="radio">2</button>
-          <button type="button" class="stamp-choice" data-stamp="幸福美滿" aria-checked="false" role="radio">3</button>
+          <button type="button" class="stamp-choice is-active" data-stamp="Forever Begins." aria-label="Forever Begins." aria-checked="true" role="radio">1</button>
+          <button type="button" class="stamp-choice" data-stamp="Simply Meant to Be." aria-label="Simply Meant to Be." aria-checked="false" role="radio">2</button>
+          <button type="button" class="stamp-choice" data-stamp="To Love &amp; Cherish." aria-label="To Love &amp; Cherish." aria-checked="false" role="radio">3</button>
         </div>
 
         <div class="stamp-pad-wrap">
@@ -1866,7 +1876,7 @@
       const stampText = document.getElementById("stamp-text");
       const stampHint = document.getElementById("stamp-hint");
       const CIRCUMFERENCE = 326.7;
-      let selectedBlessing = "百年好合";
+      let selectedBlessing = "Forever Begins.";
       let pressTimer = null;
       let pressStart = 0;
       const HOLD_MS = 700;
