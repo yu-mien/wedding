@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://yu-mien.github.io/wedding/assets/card/hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Cactus+Classical+Serif&family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f6f5f1;
@@ -28,6 +28,7 @@
       --f-latin: "Bodoni Moda", Georgia, "Times New Roman", serif;
       --f-masthead: "Cinzel", Georgia, "Palatino Linotype", serif;
       --f-vows: "Bodoni Moda", Didot, "Bodoni MT", Georgia, serif;
+      --f-vows-title: "Playfair Display", Didot, "Bodoni MT", Georgia, serif;
       --radius-sm: 4px;
       --radius-md: 8px;
       --radius-pill: 999px;
@@ -133,9 +134,9 @@
     .cover-title {
       margin: 2px 0 0;
       width: 100%;
-      font-family: var(--f-vows);
-      font-size: clamp(84px, 24.5vw, 220px);
-      font-weight: 800;
+      font-family: var(--f-vows-title);
+      font-size: clamp(64px, 22vw, 150px);
+      font-weight: 550;
       letter-spacing: 0.01em;
       line-height: 0.98;
       color: var(--ink);
@@ -323,9 +324,9 @@
 
     .hero-vows {
       margin: 0;
-      font-family: var(--f-vows);
-      font-size: clamp(88px, 25vw, 210px);
-      font-weight: 800;
+      font-family: var(--f-vows-title);
+      font-size: clamp(60px, 20.5vw, 140px);
+      font-weight: 550;
       letter-spacing: 0.01em;
       line-height: 0.98;
       color: #fff;
@@ -360,7 +361,7 @@
 
     .hero-latin-names {
       margin: 6px 0 0;
-      font-family: var(--f-vows);
+      font-family: var(--f-vows-title);
       font-style: italic;
       font-weight: 500;
       font-size: clamp(15px, 4.2vw, 20px);
@@ -379,7 +380,7 @@
     }
 
     .hero-date .date-italic {
-      font-family: var(--f-latin);
+      font-family: var(--f-vows-title);
       font-style: italic;
       font-weight: 500;
     }
