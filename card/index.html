@@ -1350,6 +1350,48 @@
       background: var(--hairline);
     }
 
+    /* Background music toggle: sits between A+ and the quick dock. */
+    .music-toggle {
+      pointer-events: auto;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(253, 252, 250, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 6px 20px rgba(34, 39, 31, 0.1);
+      color: var(--ink);
+    }
+
+    .music-toggle svg { width: 18px; height: 18px; }
+    .music-toggle .icon-pause { display: none; }
+    .music-toggle.is-playing .icon-note { display: none; }
+    .music-toggle.is-playing .icon-pause { display: block; }
+    .music-toggle.is-playing {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Hidden YouTube player (audio only); kept rendered, not display:none,
+       so playback is not blocked. */
+    .music-player {
+      position: fixed;
+      left: -10px;
+      bottom: -10px;
+      width: 2px;
+      height: 2px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
     /* ========================
        Lightbox Modal
        ======================== */
@@ -1860,6 +1902,18 @@
         A+ 放大
       </button>
 
+      <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" aria-label="背景音樂開關">
+        <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+      </button>
+
       <nav class="quick-dock" aria-label="快捷操作">
         <a
           target="_blank"
@@ -1873,6 +1927,9 @@
       </nav>
     </div>
   </div>
+
+  <!-- Background music: BSS (SEVENTEEN) - The Reasons of My Smiles, from 0:19 -->
+  <div class="music-player" aria-hidden="true"><div id="music-player"></div></div>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="相片預覽">
@@ -1891,6 +1948,80 @@
 
   <script>
     (function () {
+      // 0. Background music (YouTube IFrame API, hidden player).
+      // Audible autoplay needs a guest gesture, so playback starts when
+      // the cover is opened (tap / swipe-up / skip all call openCover).
+      const MUSIC_VIDEO_ID = "ucpb4BYNJ6s";
+      const MUSIC_START_SECONDS = 19;
+      const musicToggle = document.getElementById("music-toggle");
+      let musicPlayer = null;
+      let musicReady = false;
+      let musicWanted = false;
+      let musicPlaying = false;
+
+      function reflectMusicState() {
+        musicToggle.classList.toggle("is-playing", musicPlaying);
+        musicToggle.setAttribute("aria-pressed", musicPlaying ? "true" : "false");
+      }
+      function playMusic() {
+        if (!musicReady) { musicWanted = true; return; }
+        musicPlayer.setVolume(50);
+        musicPlayer.playVideo();
+      }
+      function startMusic() {
+        musicWanted = true;
+        playMusic();
+      }
+      musicToggle.addEventListener("click", () => {
+        if (musicPlaying) {
+          musicWanted = false;
+          if (musicReady) musicPlayer.pauseVideo();
+        } else {
+          musicWanted = true;
+          playMusic();
+        }
+      });
+
+      window.onYouTubeIframeAPIReady = function () {
+        musicPlayer = new YT.Player("music-player", {
+          width: "2",
+          height: "2",
+          videoId: MUSIC_VIDEO_ID,
+          playerVars: {
+            start: MUSIC_START_SECONDS,
+            controls: 0,
+            playsinline: 1,
+            rel: 0,
+            disablekb: 1
+          },
+          events: {
+            onReady: function () {
+              musicReady = true;
+              musicPlayer.setVolume(50);
+              if (musicWanted) musicPlayer.playVideo();
+            },
+            onStateChange: function (e) {
+              if (e.data === YT.PlayerState.PLAYING) {
+                musicPlaying = true;
+              } else if (e.data === YT.PlayerState.PAUSED) {
+                musicPlaying = false;
+              } else if (e.data === YT.PlayerState.ENDED) {
+                // Loop back to 0:19 instead of restarting from 0:00.
+                musicPlaying = false;
+                if (musicWanted) {
+                  musicPlayer.seekTo(MUSIC_START_SECONDS, true);
+                  musicPlayer.playVideo();
+                }
+              }
+              reflectMusicState();
+            }
+          }
+        });
+      };
+      const ytApiScript = document.createElement("script");
+      ytApiScript.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(ytApiScript);
+
       // 1. Opening Cover
       const cover = document.getElementById("cover");
       const openBtn = document.getElementById("open-cover-btn");
@@ -1906,6 +2037,7 @@
         document.documentElement.classList.remove("cover-locked");
         coverOpenedAt = Date.now();
         window.scrollTo(0, 0);
+        startMusic();
       }
       // Swallow the tail of the opening gesture (wheel / swipe momentum)
       // so guests land at the top of the invitation, not mid-page.
