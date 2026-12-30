@@ -1300,7 +1300,7 @@
       gap: 10px;
     }
 
-    .font-toggle,
+    .floating-pill,
     .quick-dock {
       pointer-events: auto;
       background: rgba(253, 252, 250, 0.94);
@@ -1311,16 +1311,20 @@
       box-shadow: 0 6px 20px rgba(34, 39, 31, 0.1);
     }
 
+    /* Right zone of the merged pill: A+ zoom. */
     .font-toggle {
-      padding: 9px 14px;
+      align-self: stretch;
+      padding: 0 16px 0 14px;
       font-size: 12.5px;
       letter-spacing: 0.08em;
       color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
     }
 
     .font-toggle[aria-pressed="true"] {
       background: var(--accent);
-      border-color: var(--accent);
       color: var(--accent-ink);
     }
 
@@ -1350,28 +1354,34 @@
       background: var(--hairline);
     }
 
-    /* Left cluster: A+ zoom and the music note side by side. */
-    .floating-left {
+    /* Merged oval pill: music note (left) + A+ zoom (right),
+       two separately clickable zones with a thin divider. */
+    .floating-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      height: 42px;
+      overflow: hidden;
     }
 
-    /* Background music toggle: left side, next to A+. */
-    .music-toggle {
-      pointer-events: auto;
+    .floating-pill-sep {
       flex: 0 0 auto;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
+      width: 1px;
+      height: 18px;
+      background: var(--hairline);
+    }
+
+    /* Left zone of the merged pill: background music toggle. */
+    .music-toggle {
+      flex: 0 0 auto;
+      align-self: stretch;
+      width: 46px;
+      padding: 0 0 0 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(253, 252, 250, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--hairline-strong);
-      box-shadow: 0 6px 20px rgba(34, 39, 31, 0.1);
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-pill) 0 0 var(--radius-pill);
       color: var(--ink);
     }
 
@@ -1381,7 +1391,6 @@
     .music-toggle.is-playing .icon-pause { display: block; }
     .music-toggle.is-playing {
       background: var(--accent);
-      border-color: var(--accent);
       color: var(--accent-ink);
     }
 
@@ -1905,11 +1914,7 @@
   <!-- Floating Controls -->
   <div class="floating-bar">
     <div class="floating-inner">
-      <div class="floating-left">
-      <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false" aria-label="把字放大">
-        A+ 放大
-      </button>
-
+      <div class="floating-pill">
       <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" aria-label="背景音樂開關">
         <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 18V5l12-2v13" />
@@ -1920,6 +1925,10 @@
           <rect x="6" y="4" width="4" height="16" rx="1" />
           <rect x="14" y="4" width="4" height="16" rx="1" />
         </svg>
+      </button>
+        <span class="floating-pill-sep" aria-hidden="true"></span>
+      <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false" aria-label="把字放大">
+        A+ 放大
       </button>
       </div>
 
