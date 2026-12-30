@@ -1932,8 +1932,10 @@
     </div>
   </div>
 
-  <!-- Background music: BSS (SEVENTEEN) - The Reasons of My Smiles, from 0:20 -->
-  <audio id="music-audio" src="../assets/card/background-music.mp3" preload="auto" playsinline aria-hidden="true"></audio>
+  <!-- Background music: BSS (SEVENTEEN) - The Reasons of My Smiles.
+       The file itself is trimmed so 0:00 here = 0:20 of the original track;
+       no seeking needed (seek timing was unreliable in LINE/iOS). -->
+  <audio id="music-audio" src="../assets/card/background-music-v2.mp3" preload="auto" playsinline aria-hidden="true"></audio>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="相片預覽">
@@ -1957,14 +1959,13 @@
       // autoplay, so play() may be rejected; the guest's first
       // touch/click/swipe anywhere then starts it with sound, so nobody
       // has to hunt for the note button. A manual pause via the toggle
-      // is never overridden by these fallbacks. Playback starts at 0:20
-      // and loops back to 0:20 at the end of the track.
-      const MUSIC_START_SECONDS = 20;
+      // is never overridden by these fallbacks. The MP3 file is
+      // pre-trimmed (its 0:00 = original 0:20), so playback simply
+      // starts at 0 and loops back to 0 at the end of the track.
       const musicToggle = document.getElementById("music-toggle");
       const musicAudio = document.getElementById("music-audio");
       let musicWanted = true;        // autoplay desired from page load
       let musicManuallyPaused = false;
-      let musicSeekedToStart = false;
 
       musicAudio.volume = 0.5;
 
@@ -1976,23 +1977,8 @@
         musicToggle.classList.toggle("is-playing", audible);
         musicToggle.setAttribute("aria-pressed", audible ? "true" : "false");
       }
-      function seekMusicToStart() {
-        // Setting currentTime before metadata loads is ignored by some
-        // browsers, so only seek (and mark done) once metadata is ready;
-        // loadedmetadata retries otherwise.
-        if (musicAudio.readyState < 1) return;
-        try {
-          musicAudio.currentTime = MUSIC_START_SECONDS;
-          musicSeekedToStart = true;
-        } catch (e) { /* retried on loadedmetadata */ }
-      }
       function playMusic(fromGesture) {
         if (musicManuallyPaused) return;
-        // Wait for metadata before the load-time attempt so playback
-        // truly begins at 0:20 (loadedmetadata calls back in). A guest
-        // gesture plays immediately to satisfy mobile unlock rules.
-        if (!fromGesture && musicAudio.readyState < 1) return;
-        if (!musicSeekedToStart) seekMusicToStart();
         const p = musicAudio.play();
         if (p && p.catch) p.catch(() => { reflectMusicState(); });
       }
@@ -2031,7 +2017,6 @@
       });
 
       musicAudio.addEventListener("loadedmetadata", () => {
-        if (!musicSeekedToStart) seekMusicToStart();
         if (musicWanted && !musicManuallyPaused) playMusic();
       });
       musicAudio.addEventListener("playing", () => {
@@ -2040,8 +2025,8 @@
       });
       musicAudio.addEventListener("pause", reflectMusicState);
       musicAudio.addEventListener("ended", () => {
-        // Loop back to 0:20 instead of restarting from 0:00.
-        musicSeekedToStart = false;
+        // Loop back to 0 (= original 0:20, file is pre-trimmed).
+        try { musicAudio.currentTime = 0; } catch (e) { /* noop */ }
         if (musicWanted && !musicManuallyPaused) playMusic();
         reflectMusicState();
       });
