@@ -525,7 +525,10 @@
     }
 
     body.hero-in .hero-vows { animation-delay: 0.35s; }
-    body.hero-in .countdown { animation-delay: 1.35s; }
+    /* Names: last char starts 0.8s + 6 * 0.09s = 1.34s, runs 0.85s,
+       so all characters finish at 2.19s; countdown starts after a
+       small gap, once the names have fully appeared. */
+    body.hero-in .countdown { animation-delay: 2.35s; }
 
     /* Chinese names rise character by character, in order. */
     .hero-names .name-char {
