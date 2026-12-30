@@ -1394,20 +1394,6 @@
       color: var(--accent-ink);
     }
 
-    /* Hidden YouTube player (audio only); kept rendered, not display:none,
-       so playback is not blocked. */
-    .music-player {
-      position: fixed;
-      left: -10px;
-      bottom: -10px;
-      width: 2px;
-      height: 2px;
-      opacity: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: -1;
-    }
-
     /* ========================
        Lightbox Modal
        ======================== */
@@ -1916,7 +1902,7 @@
     <div class="floating-inner">
       <div class="floating-pill">
       <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" aria-label="背景音樂開關">
-        <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 18V5l12-2v13" />
           <circle cx="6" cy="18" r="3" />
           <circle cx="18" cy="16" r="3" />
@@ -1946,8 +1932,8 @@
     </div>
   </div>
 
-  <!-- Background music: BSS (SEVENTEEN) - The Reasons of My Smiles, from 0:19 -->
-  <div class="music-player" aria-hidden="true"><div id="music-player"></div></div>
+  <!-- Background music: BSS (SEVENTEEN) - The Reasons of My Smiles, from 0:20 -->
+  <audio id="music-audio" src="../assets/card/background-music.mp3" preload="auto" playsinline aria-hidden="true"></audio>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="相片預覽">
@@ -1966,45 +1952,49 @@
 
   <script>
     (function () {
-      // 0. Background music (YouTube IFrame API, hidden player).
+      // 0. Background music (HTML5 audio, MP3 file).
       // Autoplay on load, best effort: browsers/LINE usually block audible
-      // autoplay, so start muted, then try to unmute. If that is blocked,
-      // the guest's first touch/click/swipe anywhere unmutes and plays, so
-      // nobody has to hunt for the note button. A manual pause via the
-      // toggle is never overridden by these fallbacks.
-      const MUSIC_VIDEO_ID = "ucpb4BYNJ6s";
-      const MUSIC_START_SECONDS = 19;
+      // autoplay, so play() may be rejected; the guest's first
+      // touch/click/swipe anywhere then starts it with sound, so nobody
+      // has to hunt for the note button. A manual pause via the toggle
+      // is never overridden by these fallbacks. Playback starts at 0:20
+      // and loops back to 0:20 at the end of the track.
+      const MUSIC_START_SECONDS = 20;
       const musicToggle = document.getElementById("music-toggle");
-      let musicPlayer = null;
-      let musicReady = false;
+      const musicAudio = document.getElementById("music-audio");
       let musicWanted = true;        // autoplay desired from page load
-      let musicPlaying = false;
       let musicManuallyPaused = false;
-      let musicGestureUnlocked = false;
+      let musicSeekedToStart = false;
 
-      function musicIsMuted() {
-        try { return !!(musicReady && musicPlayer.isMuted()); }
-        catch (e) { return false; }
-      }
+      musicAudio.volume = 0.5;
+
       function musicAudible() {
-        return musicPlaying && !musicIsMuted();
+        return !musicAudio.paused && !musicAudio.muted && musicAudio.volume > 0;
       }
       function reflectMusicState() {
         const audible = musicAudible();
         musicToggle.classList.toggle("is-playing", audible);
         musicToggle.setAttribute("aria-pressed", audible ? "true" : "false");
       }
-      function playMusicAudible() {
-        if (!musicReady) return;
-        musicPlayer.setVolume(50);
-        musicPlayer.unMute();
-        musicPlayer.playVideo();
+      function seekMusicToStart() {
+        // Setting currentTime before metadata loads is ignored by some
+        // browsers, so only seek (and mark done) once metadata is ready;
+        // loadedmetadata retries otherwise.
+        if (musicAudio.readyState < 1) return;
+        try {
+          musicAudio.currentTime = MUSIC_START_SECONDS;
+          musicSeekedToStart = true;
+        } catch (e) { /* retried on loadedmetadata */ }
       }
-      function playMusicMuted() {
-        if (!musicReady) return;
-        musicPlayer.setVolume(50);
-        musicPlayer.mute();
-        musicPlayer.playVideo();
+      function playMusic(fromGesture) {
+        if (musicManuallyPaused) return;
+        // Wait for metadata before the load-time attempt so playback
+        // truly begins at 0:20 (loadedmetadata calls back in). A guest
+        // gesture plays immediately to satisfy mobile unlock rules.
+        if (!fromGesture && musicAudio.readyState < 1) return;
+        if (!musicSeekedToStart) seekMusicToStart();
+        const p = musicAudio.play();
+        if (p && p.catch) p.catch(() => { reflectMusicState(); });
       }
       function removeGestureFallback() {
         document.removeEventListener("pointerdown", onFirstGesture, true);
@@ -2014,12 +2004,9 @@
         if (musicManuallyPaused) { removeGestureFallback(); return; }
         // The toggle handles its own clicks (incl. manual pause).
         if (e.target && e.target.closest && e.target.closest("#music-toggle")) return;
-        musicGestureUnlocked = true;
         musicWanted = true;
-        playMusicAudible();
-        // Keep listening until audible playback is confirmed; a gesture
-        // before the player is ready still counts via musicGestureUnlocked.
-        setTimeout(() => { if (musicAudible()) removeGestureFallback(); }, 900);
+        playMusic(true);
+        setTimeout(() => { if (musicAudible()) removeGestureFallback(); }, 600);
       }
       document.addEventListener("pointerdown", onFirstGesture, true);
       document.addEventListener("touchstart", onFirstGesture, true);
@@ -2027,91 +2014,40 @@
       function startMusic() {
         if (musicManuallyPaused) return;
         musicWanted = true;
-        musicGestureUnlocked = true;
-        playMusicAudible();
+        playMusic(true);
       }
       musicToggle.addEventListener("click", () => {
         if (musicAudible()) {
           musicManuallyPaused = true;
           musicWanted = false;
           removeGestureFallback();
-          if (musicReady) musicPlayer.pauseVideo();
+          musicAudio.pause();
         } else {
-          // Paused, or playing muted behind the cover: start audibly.
           musicManuallyPaused = false;
           musicWanted = true;
-          musicGestureUnlocked = true;
-          playMusicAudible();
+          playMusic(true);
         }
         setTimeout(reflectMusicState, 350);
       });
 
-      function attemptAutoplay() {
-        if (musicManuallyPaused || !musicWanted) return;
-        if (musicGestureUnlocked) { playMusicAudible(); return; }
-        // Muted autoplay is allowed almost everywhere; then try unmuting.
-        playMusicMuted();
-        setTimeout(() => {
-          if (musicManuallyPaused || musicGestureUnlocked) return;
-          if (musicPlaying) {
-            musicPlayer.setVolume(50);
-            musicPlayer.unMute();
-            // If unmuting got playback blocked/paused, resume muted so
-            // the first guest gesture can unmute instantly.
-            setTimeout(() => {
-              if (!musicManuallyPaused && !musicGestureUnlocked && !musicPlaying) {
-                playMusicMuted();
-              }
-              reflectMusicState();
-            }, 900);
-          }
-          reflectMusicState();
-        }, 900);
-      }
+      musicAudio.addEventListener("loadedmetadata", () => {
+        if (!musicSeekedToStart) seekMusicToStart();
+        if (musicWanted && !musicManuallyPaused) playMusic();
+      });
+      musicAudio.addEventListener("playing", () => {
+        if (musicAudible()) removeGestureFallback();
+        reflectMusicState();
+      });
+      musicAudio.addEventListener("pause", reflectMusicState);
+      musicAudio.addEventListener("ended", () => {
+        // Loop back to 0:20 instead of restarting from 0:00.
+        musicSeekedToStart = false;
+        if (musicWanted && !musicManuallyPaused) playMusic();
+        reflectMusicState();
+      });
 
-      window.onYouTubeIframeAPIReady = function () {
-        musicPlayer = new YT.Player("music-player", {
-          width: "2",
-          height: "2",
-          videoId: MUSIC_VIDEO_ID,
-          playerVars: {
-            start: MUSIC_START_SECONDS,
-            autoplay: 1,
-            mute: 1,
-            controls: 0,
-            playsinline: 1,
-            rel: 0,
-            disablekb: 1
-          },
-          events: {
-            onReady: function () {
-              musicReady = true;
-              musicPlayer.setVolume(50);
-              attemptAutoplay();
-            },
-            onStateChange: function (e) {
-              if (e.data === YT.PlayerState.PLAYING) {
-                musicPlaying = true;
-                if (musicAudible()) removeGestureFallback();
-              } else if (e.data === YT.PlayerState.PAUSED) {
-                musicPlaying = false;
-              } else if (e.data === YT.PlayerState.ENDED) {
-                // Loop back to 0:19 instead of restarting from 0:00.
-                musicPlaying = false;
-                if (musicWanted && !musicManuallyPaused) {
-                  musicPlayer.seekTo(MUSIC_START_SECONDS, true);
-                  if (musicGestureUnlocked) playMusicAudible();
-                  else playMusicMuted();
-                }
-              }
-              reflectMusicState();
-            }
-          }
-        });
-      };
-      const ytApiScript = document.createElement("script");
-      ytApiScript.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(ytApiScript);
+      // Attempt audible autoplay as soon as the page loads.
+      playMusic();
 
       // 1. Opening Cover
       const cover = document.getElementById("cover");
