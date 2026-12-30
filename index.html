@@ -498,7 +498,7 @@
         <div class="copy">2027.01.31</div>
     </footer>
 
-    <audio id="bg-music" src="assets/music.mp3" loop preload="none"></audio>
+    <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
     <button type="button" id="music-toggle" class="music-toggle" aria-label="播放背景音樂" aria-pressed="false">
         <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 8 5.5z"/></svg>
         <svg class="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -589,27 +589,57 @@
             });
         });
 
-        // 背景音樂：瀏覽器不允許有聲音的自動播放，必須由訪客點按鈕才開始
+        // 背景音樂：打開網址就預設自動播放。多數瀏覽器/LINE 會擋有聲音的自動播放，
+        // 被擋時先靜音待命，訪客第一次輕觸/滑動頁面就自動出聲；手動暫停後不自動恢復。
         const music = document.getElementById('bg-music');
         const musicToggle = document.getElementById('music-toggle');
+        music.volume = 0.5;
+        let musicManuallyPaused = false;
         // iOS 不會預載音訊，所以用 HEAD 請求確認音樂檔存在，才顯示按鈕
         fetch(music.getAttribute('src'), { method: 'HEAD' })
             .then(res => { if (res.ok) musicToggle.classList.add('ready'); })
             .catch(() => {});
+        function syncMusicToggle() {
+            const audible = !music.paused && !music.muted;
+            musicToggle.classList.toggle('playing', audible);
+            musicToggle.setAttribute('aria-pressed', String(audible));
+            musicToggle.setAttribute('aria-label', audible ? '暫停背景音樂' : '播放背景音樂');
+        }
+        function removeMusicFallback() {
+            document.removeEventListener('pointerdown', musicFirstTouch, true);
+            document.removeEventListener('touchstart', musicFirstTouch, true);
+            document.removeEventListener('keydown', musicFirstTouch, true);
+        }
+        function musicFirstTouch(e) {
+            if (musicManuallyPaused) { removeMusicFallback(); return; }
+            if (e.target.closest && e.target.closest('#music-toggle')) return; // 按鈕自己處理
+            music.muted = false;
+            music.play().then(removeMusicFallback).catch(() => {});
+        }
+        document.addEventListener('pointerdown', musicFirstTouch, true);
+        document.addEventListener('touchstart', musicFirstTouch, true);
+        document.addEventListener('keydown', musicFirstTouch, true);
+        // 開頁即嘗試有聲自動播放；被擋就靜音待命，等第一次觸碰出聲
+        music.play().then(removeMusicFallback).catch(() => {
+            if (musicManuallyPaused) return;
+            music.muted = true;
+            music.play().catch(() => { music.muted = false; });
+            syncMusicToggle();
+        });
         musicToggle.addEventListener('click', () => {
-            if (music.paused) music.play().catch(() => {});
-            else music.pause();
+            if (music.paused || music.muted) {
+                musicManuallyPaused = false;
+                music.muted = false;
+                music.play().then(removeMusicFallback).catch(() => {});
+            } else {
+                musicManuallyPaused = true;
+                removeMusicFallback();
+                music.pause();
+            }
         });
-        music.addEventListener('play', () => {
-            musicToggle.classList.add('playing');
-            musicToggle.setAttribute('aria-pressed', 'true');
-            musicToggle.setAttribute('aria-label', '暫停背景音樂');
-        });
-        music.addEventListener('pause', () => {
-            musicToggle.classList.remove('playing');
-            musicToggle.setAttribute('aria-pressed', 'false');
-            musicToggle.setAttribute('aria-label', '播放背景音樂');
-        });
+        music.addEventListener('play', syncMusicToggle);
+        music.addEventListener('pause', syncMusicToggle);
+        music.addEventListener('volumechange', syncMusicToggle);
 
         // 首頁照片輪播：每 2 秒換下一張；下一張還沒載完就先等，不會閃出空白
         const heroSlides = document.querySelectorAll('.hero-frame img');
