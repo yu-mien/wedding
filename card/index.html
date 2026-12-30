@@ -158,9 +158,7 @@
     .cover-kicker,
     .cover-title,
     .cover-sub,
-    .cover-couple,
-    .cover-cue,
-    .cover-bottom {
+    .cover-couple {
       animation: coverRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -168,8 +166,6 @@
     .cover-title { animation-delay: 0.35s; }
     .cover-sub { animation-delay: 0.65s; }
     .cover-couple { animation-delay: 0.85s; }
-    .cover-cue { animation-delay: 1.1s; }
-    .cover-bottom { animation-delay: 1.25s; }
 
     .cover-center {
       flex: 1;
@@ -523,23 +519,23 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    body.hero-in .hero-issue-kicker,
     body.hero-in .hero-vows,
-    body.hero-in .hero-invite-line,
-    body.hero-in .hero-names,
-    body.hero-in .hero-latin-names,
-    body.hero-in .hero-date,
     body.hero-in .countdown {
       animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    body.hero-in .hero-issue-kicker { animation-delay: 0.25s; }
     body.hero-in .hero-vows { animation-delay: 0.35s; }
-    body.hero-in .hero-invite-line { animation-delay: 0.65s; }
-    body.hero-in .hero-names { animation-delay: 0.8s; }
-    body.hero-in .hero-latin-names { animation-delay: 0.95s; }
-    body.hero-in .hero-date { animation-delay: 1.1s; }
     body.hero-in .countdown { animation-delay: 1.35s; }
+
+    /* Chinese names rise character by character, in order. */
+    .hero-names .name-char {
+      display: inline-block;
+    }
+
+    body.hero-in .hero-names .name-char {
+      animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(0.8s + var(--char-i, 0) * 0.09s);
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .cover,
@@ -551,15 +547,9 @@
       .cover-title,
       .cover-sub,
       .cover-couple,
-      .cover-cue,
-      .cover-bottom,
       .cover-chevron,
-      body.hero-in .hero-issue-kicker,
       body.hero-in .hero-vows,
-      body.hero-in .hero-invite-line,
-      body.hero-in .hero-names,
-      body.hero-in .hero-latin-names,
-      body.hero-in .hero-date,
+      body.hero-in .hero-names .name-char,
       body.hero-in .countdown {
         animation: none;
       }
@@ -1552,7 +1542,7 @@
 
         <div class="hero-meta">
           <p class="hero-invite-line">誠摯邀請您，見證我們的婚禮</p>
-          <h2 class="hero-names">簡源昱 <span class="amp">&amp;</span> 楊喩棉</h2>
+          <h2 class="hero-names" aria-label="簡源昱 &amp; 楊喩棉"><span class="name-char" style="--char-i:0" aria-hidden="true">簡</span><span class="name-char" style="--char-i:1" aria-hidden="true">源</span><span class="name-char" style="--char-i:2" aria-hidden="true">昱</span> <span class="amp name-char" style="--char-i:3" aria-hidden="true">&amp;</span> <span class="name-char" style="--char-i:4" aria-hidden="true">楊</span><span class="name-char" style="--char-i:5" aria-hidden="true">喩</span><span class="name-char" style="--char-i:6" aria-hidden="true">棉</span></h2>
           <p class="hero-latin-names">YUAN <span class="amp">&amp;</span> MIEN</p>
           <p class="hero-date"><span class="date-italic">Issue</span> <span class="date-num">2027</span> 年 <span class="date-num">1</span> 月 <span class="date-num">31</span> 日 · 星期日</p>
 
